@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+  <rect width="1400" height="900" fill="#D9DDE5"/>
+  <rect x="25" y="25" width="1350" height="500" rx="30" fill="#F7F4EC"/>
+  <g transform="translate(70 78) scale(.68)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M118 82v204c0 102 55 154 138 154s138-52 138-154V82"
+          stroke="#17233B" stroke-width="48"/>
+    <path d="M177 286a79 79 0 0 1 158 0" fill="#FDB44B" stroke="none"/>
+    <path d="M164 287h184" stroke="#17233B" stroke-width="22"/>
+    <path d="M256 153v-38M204 178l-27-27M308 178l27-27"
+          stroke="#F47C48" stroke-width="20"/>
+    <path d="M190 326h132" stroke="#E85D5D" stroke-width="18"/>
+  </g>
+  <g font-family="Noto Sans, DejaVu Sans, sans-serif" font-weight="700" letter-spacing="-5">
+    <text x="440" y="256" font-size="120" fill="#17233B">Sunis</text>
+    <text x="739" y="256" font-size="120" fill="#F47C48">Up</text>
+    <text x="908" y="256" font-size="120" fill="#17233B">OS</text>
+  </g>
+  <text x="448" y="315" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="24"
+        font-weight="600" fill="#E85D5D" letter-spacing="9">YOUR SYSTEM · YOUR HORIZON</text>
+  <text x="70" y="478" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="22" fill="#17233B" opacity=".68">PRIMARY MARK + WORDMARK</text>
+
+  <rect x="25" y="550" width="1350" height="325" rx="30" fill="#17233B"/>
+  <g transform="translate(86 588)">
+    <circle cx="128" cy="128" r="122" fill="#17233B" stroke="#F7F4EC" stroke-width="7"/>
+    <g transform="translate(48 45) scale(.3125)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M118 82v204c0 102 55 154 138 154s138-52 138-154V82" stroke="#F7F4EC" stroke-width="48"/>
+      <path d="M177 286a79 79 0 0 1 158 0" fill="#FDB44B" stroke="none"/>
+      <path d="M164 287h184" stroke="#F7F4EC" stroke-width="22"/>
+      <path d="M256 153v-38M204 178l-27-27M308 178l27-27" stroke="#F47C48" stroke-width="20"/>
+      <path d="M190 326h132" stroke="#E85D5D" stroke-width="18"/>
+    </g>
+  </g>
+
+  <g transform="translate(510 640)">
+    <circle cx="64" cy="64" r="62" fill="#17233B" stroke="#F7F4EC" stroke-width="4"/>
+    <g transform="translate(24 22) scale(.15625)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M118 82v204c0 102 55 154 138 154s138-52 138-154V82" stroke="#F7F4EC" stroke-width="52"/>
+      <path d="M177 286a79 79 0 0 1 158 0" fill="#FDB44B" stroke="none"/>
+      <path d="M164 287h184" stroke="#F7F4EC" stroke-width="26"/>
+      <path d="M256 153v-38M204 178l-27-27M308 178l27-27" stroke="#F47C48" stroke-width="24"/>
+      <path d="M190 326h132" stroke="#E85D5D" stroke-width="22"/>
+    </g>
+  </g>
+
+  <g transform="translate(800 688)">
+    <circle cx="32" cy="32" r="31" fill="#17233B" stroke="#F7F4EC" stroke-width="3"/>
+    <path d="M20 15v18c0 12 5 18 12 18s12-6 12-18V15" fill="none" stroke="#F7F4EC" stroke-width="6" stroke-linecap="round"/>
+    <path d="M24 33a8 8 0 0 1 16 0" fill="#FDB44B"/>
+    <path d="M22 34h20" stroke="#F7F4EC" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <g font-family="Noto Sans, DejaVu Sans, sans-serif" fill="#F7F4EC">
+    <text x="1000" y="690" font-size="26" font-weight="700">BADGE SYSTEM</text>
+    <text x="1000" y="730" font-size="21" opacity=".72">256 px · 128 px · 64 px</text>
+    <text x="1000" y="770" font-size="21" opacity=".72">Simplified details at small size</text>
+  </g>
+</svg>

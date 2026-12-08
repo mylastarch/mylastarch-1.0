@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="420" viewBox="0 0 1400 420">
+  <rect width="1400" height="420" rx="28" fill="#F7F4EC"/>
+  <g transform="translate(68 45) scale(.62)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M118 82v204c0 102 55 154 138 154s138-52 138-154V82"
+          stroke="#17233B" stroke-width="48"/>
+    <path d="M177 286a79 79 0 0 1 158 0" fill="#FDB44B" stroke="none"/>
+    <path d="M164 287h184" stroke="#17233B" stroke-width="22"/>
+    <path d="M256 153v-38M204 178l-27-27M308 178l27-27"
+          stroke="#F47C48" stroke-width="20"/>
+    <path d="M190 326h132" stroke="#E85D5D" stroke-width="18"/>
+  </g>
+  <g font-family="Noto Sans, DejaVu Sans, sans-serif" font-weight="700" letter-spacing="-5">
+    <text x="405" y="222" font-size="118" fill="#17233B">Sunis</text>
+    <text x="699" y="222" font-size="118" fill="#F47C48">Up</text>
+    <text x="865" y="222" font-size="118" fill="#17233B">OS</text>
+  </g>
+  <text x="413" y="278" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="24"
+        font-weight="600" fill="#E85D5D" letter-spacing="9">YOUR SYSTEM · YOUR HORIZON</text>
+</svg>

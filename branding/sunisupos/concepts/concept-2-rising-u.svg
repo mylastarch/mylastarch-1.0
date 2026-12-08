@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420">
+  <rect width="1200" height="420" rx="28" fill="#F7F4EC"/>
+  <g transform="translate(70 58)">
+    <path d="M45 42v116c0 69 38 106 94 106s94-37 94-106V42"
+          fill="none" stroke="#17233B" stroke-width="24" stroke-linecap="round"/>
+    <path d="M81 159a58 58 0 0 1 116 0" fill="#FDB44B"/>
+    <path d="M139 79V49M93 98L73 78M185 98L205 78"
+          stroke="#F47C48" stroke-width="9" stroke-linecap="round"/>
+    <path d="M71 160H207" stroke="#17233B" stroke-width="9" stroke-linecap="round"/>
+    <path d="M85 184H193" stroke="#E85D5D" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <g font-family="Noto Sans, DejaVu Sans, sans-serif">
+    <text x="365" y="196" font-size="104" font-weight="700" fill="#17233B" letter-spacing="-4">Sunis</text>
+    <text x="622" y="196" font-size="104" font-weight="700" fill="#F47C48" letter-spacing="-4">Up</text>
+    <text x="759" y="196" font-size="104" font-weight="700" fill="#17233B" letter-spacing="-4">OS</text>
+    <text x="370" y="248" font-size="25" font-weight="600" fill="#E85D5D" letter-spacing="8">RISE · CREATE · CONTROL</text>
+  </g>
+  <g transform="translate(1060 304)">
+    <circle r="56" fill="#17233B"/>
+    <path d="M-32-24v33c0 29 15 45 32 45S32 38 32 9v-33"
+          fill="none" stroke="#F7F4EC" stroke-width="10" stroke-linecap="round"/>
+    <path d="M-20 10a20 20 0 0 1 40 0" fill="#FDB44B"/>
+    <path d="M-25 11H25" stroke="#F7F4EC" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <text x="70" y="372" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="19" fill="#17233B" opacity="0.65">CONCEPT 2 · RISING U — distinctive letterform, energetic identity</text>
+</svg>

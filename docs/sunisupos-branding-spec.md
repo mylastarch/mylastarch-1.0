@@ -48,14 +48,20 @@ the existing `github.com/mylastarch` account during the transition.
 
 ## Visual direction
 
-The identity is based on a rising sun above a horizon. It should use clean,
-geometric forms that remain recognizable in a small application icon as well
-as in large installer, Plymouth, GRUB, wallpaper, and website artwork.
+The approved identity is the **Rising U**, which contains a rising sun and
+horizon inside a distinctive U-shaped mark. It uses clean, geometric forms
+that remain recognizable in a small application icon as well as in large
+installer, Plymouth, GRUB, wallpaper, and website artwork.
 
-The visual system needs two coordinated marks:
+The visual system has these coordinated forms:
 
-- a full `SunisUpOS` wordmark;
-- a compact sunrise symbol for small spaces.
+- an unframed Rising U primary symbol;
+- a circular Rising U badge;
+- a simplified Rising U icon for 64-pixel and smaller uses;
+- a horizontal `SunisUpOS` wordmark with `Up` in warm orange.
+
+Production SVG sources live in `branding/sunisupos/assets/`. Exploratory logo
+concepts remain in `branding/sunisupos/concepts/` as a design record.
 
 ### Initial palette
 
