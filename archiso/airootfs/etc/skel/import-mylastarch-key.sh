@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
-# shellcheck disable=SC2034
+set -Eeuo pipefail
 
-echo "Run the alias 'fix-pacman-keyserver'"
-echo "In a terminal first to have the correct"
-echo "keyservers in our /etc/pacman.d/gnupg/gpg.conf"
+KEY_FILE='/usr/share/pacman/keyrings/mylastarch-transition-keyring.asc'
+OLD_FINGERPRINT='97EFD43528962710B9E6ED2EC8B25E49B0428123'
+NEW_FINGERPRINT='8AAE0E318E1D0CC67E0701D61586944F88E28C65'
 
-sleep 5
+[[ -f $KEY_FILE ]] || {
+    printf 'Public-key file not found: %s\n' "$KEY_FILE" >&2
+    exit 1
+}
 
-echo "get the mylastarch key in"
-sudo pacman-key --recv-keys C8B25E49B0428123 --keyserver keyserver.ubuntu.com
-#sudo pacman-key --recv-keys C8B25E49B0428123 --keyserver hkp://pool.sks-keyservers.net:80
-echo "Lsign the keys"
-sudo pacman-key --lsign-key C8B25E49B0428123
+sudo pacman-key --add "$KEY_FILE"
+sudo pacman-key --lsign-key "$OLD_FINGERPRINT"
+sudo pacman-key --lsign-key "$NEW_FINGERPRINT"
+sudo pacman-key --finger "$NEW_FINGERPRINT"
 
-echo "###################################################################"
-echo "###################        DONE            ########################"
-echo "###################################################################"
+printf 'MyLastArch and SunisUpOS repository keys are trusted.\n'

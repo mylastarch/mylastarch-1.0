@@ -327,14 +327,20 @@ install_available_packages() {
 }
 
 configure_repo() {
+    local transition_keyring="$PROJECT_ROOT/keys/mylastarch-transition-keyring.asc"
+    local old_fingerprint='97EFD43528962710B9E6ED2EC8B25E49B0428123'
+    local new_fingerprint='8AAE0E318E1D0CC67E0701D61586944F88E28C65'
+
     [[ $REPO_MODE != none ]] || {
         log "Continuing without the MyLastArch repository"
         return 0
     }
     if ! grep -q '^\[mylastarch_repo\]' /etc/pacman.conf; then
         log "Trusting and enabling the MyLastArch repository"
-        run pacman-key --recv-keys C8B25E49B0428123 --keyserver keyserver.ubuntu.com
-        run pacman-key --lsign-key C8B25E49B0428123
+        [[ -f $transition_keyring ]] || die "missing public-key file: $transition_keyring"
+        run pacman-key --add "$transition_keyring"
+        run pacman-key --lsign-key "$old_fingerprint"
+        run pacman-key --lsign-key "$new_fingerprint"
         backup_path /etc/pacman.conf
         if (( DRY_RUN )); then
             REPO_PENDING=1
