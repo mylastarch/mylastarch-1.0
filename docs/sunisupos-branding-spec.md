@@ -142,8 +142,9 @@ After approval of the logo, derive the following from the same source assets:
 - compact menu and favicon assets;
 - website hero and social-preview artwork.
 
-The new GRUB package will be named `sunisupos-grub-theme`. It will replace the
-active `mylastarch-viper-grub-theme` package only after BIOS and UEFI testing.
+The new GRUB package is named `sunisupos-grub-theme`. It replaces the active
+`mylastarch-viper-grub-theme` package in development builds and must pass BIOS
+and UEFI testing before release.
 The two legacy nested SDDM theme repositories are not part of the new GRUB
 theme and remain deferred pending an archive decision.
 

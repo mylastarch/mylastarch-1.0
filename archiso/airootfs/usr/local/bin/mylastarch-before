@@ -8,10 +8,10 @@ echo "Populate Core Team keys"
 echo "#################################"
 pacman-key --init
 pacman-key --populate
-echo "Putting grub theme in again"
+echo "Ensuring the SunisUpOS GRUB theme is available in /boot"
 echo "#################################"
 install -d /boot/grub/themes
-cp -a /usr/share/grub/themes/viper /boot/grub/themes/
+cp -a /usr/share/grub/themes/sunisupos /boot/grub/themes/
 
 echo "Adding numeric kernel versions to GRUB menu titles"
 echo "#################################"
