@@ -58,6 +58,9 @@ GRUB_SAVEDEFAULT="true"
 # Uncomment to disable submenus in boot menu
 GRUB_DISABLE_SUBMENU=y
 
+# Keep firmware BootNext targets out of the main operating-system menu.
+GRUB_DISABLE_BOOTNEXT=true
+
 # Probing for other operating systems is disabled for security reasons. Read
 # documentation on GRUB_DISABLE_OS_PROBER, if still want to enable this
 # functionality install os-prober and uncomment to detect and include other
