@@ -136,6 +136,7 @@ zsh
 # MY LAST ARCH
 #mylastarch-grub-poly-light
 sunisupos-grub-theme
+sunisupos-plymouth-theme
 bash-completion
 plasma-meta
 #kde-applications-meta

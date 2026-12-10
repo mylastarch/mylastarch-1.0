@@ -138,6 +138,7 @@ zsh
 # MY LAST ARCH
 #mylastarch-grub-poly-light
 sunisupos-grub-theme
+sunisupos-plymouth-theme
 bash-completion
 sddm
 #sddm-elegant-theme-git
