@@ -29,7 +29,7 @@ echo
 	repoDir="$(dirname -- "$scriptDir")"
 	sourceProfile="$repoDir/archiso"
 	readmeFile="$repoDir/archiso.readme"
-	archisoRequiredVersion="archiso 91-1"
+	archisoRequiredVersion="archiso 92-1"
 	buildFolder="$HOME/mylastarch-build"
 	outFolder="$HOME/mylastarch-Out"
 	archisoVersion="$(pacman -Q archiso)"
