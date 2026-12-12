@@ -11,4 +11,4 @@ Depends = bash
 Depends = coreutils
 Depends = grep
 Depends = sed
-Exec = /usr/bin/bash /usr/local/sbin/mylastarch-arch-update-safety
+Exec = /usr/bin/bash /usr/local/sbin/sunisupos-arch-update-safety

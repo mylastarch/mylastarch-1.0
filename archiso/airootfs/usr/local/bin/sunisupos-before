@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+echo "#################################"
+echo "Start sunisupos-before"
+echo "#################################"
+echo "Populate Core Team keys"
+echo "#################################"
+pacman-key --init
+pacman-key --populate
+echo "Ensuring the SunisUpOS GRUB theme is available in /boot"
+echo "#################################"
+install -d /boot/grub/themes
+cp -a /usr/share/grub/themes/sunisupos /boot/grub/themes/
+
+echo "Adding numeric kernel versions to GRUB menu titles"
+echo "#################################"
+/usr/local/sbin/sunisupos-grub-kernel-titles
+
+echo "Protecting the graphical session from Arch-Update service restarts"
+echo "#################################"
+/usr/local/sbin/sunisupos-arch-update-safety
+
+echo "#################################"
+echo "End sunisupos-before"
+echo "#################################"
+rm -f /usr/local/bin/sunisupos-before /usr/local/bin/mylastarch-before

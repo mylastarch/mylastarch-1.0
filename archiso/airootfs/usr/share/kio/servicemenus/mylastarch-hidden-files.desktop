@@ -10,4 +10,4 @@ Actions=hiddenfiletoggle;
 [Desktop Action hiddenfiletoggle]
 Name=Show/Hide Hidden Files
 Icon=view-visible
-Exec=/usr/local/bin/mylastarch-dolphin-action hidden-files
+Exec=/usr/local/bin/sunisupos-dolphin-action hidden-files

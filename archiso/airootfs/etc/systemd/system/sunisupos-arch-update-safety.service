@@ -5,7 +5,7 @@ Before=display-manager.service
 
 [Service]
 Type=oneshot
-ExecStart=/usr/local/sbin/mylastarch-arch-update-safety
+ExecStart=/usr/local/sbin/sunisupos-arch-update-safety
 
 [Install]
 WantedBy=multi-user.target

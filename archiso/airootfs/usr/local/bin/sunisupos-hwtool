@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Public SunisUpOS command name backed by the transitional MYLASTARCH package.
+exec /usr/bin/mylastarch-hwtool "$@"

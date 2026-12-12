@@ -10,4 +10,4 @@ Description = Updating the GRUB menu after a kernel change...
 When = PostTransaction
 Depends = bash
 Depends = grub
-Exec = /usr/bin/bash /usr/local/sbin/mylastarch-refresh-grub
+Exec = /usr/bin/bash /usr/local/sbin/sunisupos-refresh-grub

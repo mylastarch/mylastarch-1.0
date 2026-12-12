@@ -10,4 +10,4 @@ When = PostTransaction
 Depends = bash
 Depends = gawk
 Depends = coreutils
-Exec = /usr/bin/bash /usr/local/sbin/mylastarch-grub-kernel-titles
+Exec = /usr/bin/bash /usr/local/sbin/sunisupos-grub-kernel-titles
