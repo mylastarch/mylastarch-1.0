@@ -30,8 +30,8 @@ echo
 	sourceProfile="$repoDir/archiso"
 	readmeFile="$repoDir/archiso.readme"
 	archisoRequiredVersion="archiso 92-1"
-	buildFolder="$HOME/mylastarch-build"
-	outFolder="$HOME/mylastarch-Out"
+	buildFolder="$HOME/sunisupos-build"
+	outFolder="$HOME/sunisupos-Out"
 	archisoVersion="$(pacman -Q archiso)"
 
 	echo "################################################################## "

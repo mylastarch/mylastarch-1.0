@@ -1,63 +1,63 @@
-# MY LAST ARCH 2026.11.01
+# SunisUpOS Development
 
-MY LAST ARCH is an Arch Linux-based live and installation image featuring the
-KDE Plasma desktop. The project originated from the Carli-13 ISO profile and is
-now maintained as an independent distribution.
+SunisUpOS is an Arch Linux-based live and installation image featuring the
+KDE Plasma desktop. The project began as MYLASTARCH, which originated from the
+Carli-13 ISO profile, and is transitioning to the SunisUpOS identity.
 
-## Release features
+Development images intentionally use the version `development`. A final
+date-based release version is assigned only after release-candidate testing.
 
-- KDE Plasma desktop
-- Calamares graphical installer with MY LAST ARCH branding
+## Included features
+
+- KDE Plasma desktop with coordinated SunisUpOS branding
+- Calamares graphical installer
 - GRUB configured to remember the last selection and show a flat menu
+- Plymouth startup graphics
 - Intel and AMD microcode support
 - Cairo-Dock with a curated launcher set
-- Dolphin Actions submenu for common file-management tasks
+- Dolphin service menus for common file-management and image-conversion tasks
 - Gwenview image viewing and resizing
-- MyLastArch hardware profiles for GPUs, virtual machines, and Broadcom Wi-Fi
+- Hardware profiles for GPUs, virtual machines, and Broadcom Wi-Fi
 
 ## Build requirements
 
-The ISO must be built on Arch Linux with the required Archiso release:
+Build the ISO on Arch Linux using the Archiso version recorded in
+`archiso.readme`. The scripts can offer to adopt a newer installed Archiso
+version and save it for the next build.
 
-```text
-archiso 91-1
-```
-
-Install Archiso with Pacman. If the repository has moved to a newer release,
-use the version documented in `archiso.readme` before building.
-
-The build also uses packages from the MY LAST ARCH repository:
+The build continues to use the existing MYLASTARCH binary repository and
+keyring during the compatibility transition:
 
 <https://github.com/mylastarch/mylastarch_repo/tree/main/x86_64>
 
-The build script installs the MY LAST ARCH keyring when it is not already
-present. It can also be installed separately with
-`import-mylastarch-key.sh`.
+Those infrastructure names must remain operational so existing MYLASTARCH
+systems can migrate safely to SunisUpOS.
 
 ## Building the ISO
 
-Review the build script before running it. The first-build script clears the
-Pacman package cache and uses `sudo` for Archiso operations.
+Review a build script before running it.
 
-Run:
+To build while retaining the Pacman package cache, run:
 
 ```bash
 ./build-iso-scripts/30-build-the-iso-the-first-time.sh
 ```
 
-For a subsequent local rebuild that retains the package cache, run:
+To clear the Pacman package cache before building, run:
 
 ```bash
 ./build-iso-scripts/40-build-the-iso-local-again.sh
 ```
 
-The scripts copy the local `archiso` profile into `~/mylastarch-build` and
-write the ISO, checksums, and package list to `~/mylastarch-Out`.
+Both scripts use `~/sunisupos-build` for temporary build data and write the
+ISO, checksums, and package list to `~/sunisupos-Out`. Development output is
+named `sunisupos-development-x86_64.iso`.
 
 ## Before publishing
 
-Test installation and boot behavior in both BIOS and UEFI virtual machines.
-Verify networking, audio, the Calamares installation flow, GRUB, installed
-user defaults, and the generated checksums before publishing the image.
+Test installation and boot behavior in both BIOS and UEFI modes. Verify the
+live session, networking, audio, Calamares flow, installed-user defaults,
+GRUB, Plymouth, multiple kernels, hardware profiles, and generated checksums.
 
-See `archiso.readme` for Archiso version-management notes.
+See `docs/sunisupos-branding-spec.md` for transition and compatibility rules,
+and `archiso.readme` for Archiso version-management notes.
