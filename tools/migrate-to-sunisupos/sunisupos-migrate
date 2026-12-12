@@ -1,0 +1,291 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+PAYLOAD_ROOT=${SUNISUPOS_MIGRATION_PAYLOAD:-/usr/share/sunisupos-migration/airootfs}
+TARGET_ROOT=${SUNISUPOS_MIGRATION_ROOT:-/}
+MODE=auto
+DRY_RUN=0
+TARGET_USER=""
+
+usage() {
+    cat <<'EOF'
+Usage: sudo sunisupos-migrate [options]
+
+Migrate an existing MYLASTARCH installation or converted Arch KDE desktop to
+SunisUpOS without reinstalling the operating system.
+
+Options:
+  --desktop-only   Update the converted desktop layer; retain Arch OS identity
+  --full-identity  Adopt complete SunisUpOS identity
+  --user NAME      Update only this desktop user (default: all regular users)
+  --dry-run        Preview every change without writing files
+  -h, --help       Show this help
+EOF
+}
+
+log() { printf '\n==> %s\n' "$*"; }
+die() { printf 'error: %s\n' "$*" >&2; exit 1; }
+root_path() {
+    local path=$1
+    if [[ $TARGET_ROOT == / ]]; then printf '%s\n' "$path"
+    else printf '%s%s\n' "${TARGET_ROOT%/}" "$path"
+    fi
+}
+run() {
+    if (( DRY_RUN )); then printf '  + '; printf '%q ' "$@"; printf '\n'
+    else "$@"
+    fi
+}
+
+while (($#)); do
+    case $1 in
+        --desktop-only) MODE=desktop; shift ;;
+        --full-identity) MODE=full; shift ;;
+        --user) (($# >= 2)) || die '--user needs a value'; TARGET_USER=$2; shift 2 ;;
+        --dry-run) DRY_RUN=1; shift ;;
+        -h|--help) usage; exit 0 ;;
+        *) die "unknown option: $1" ;;
+    esac
+done
+
+(( DRY_RUN )) || [[ $TARGET_ROOT != / ]] || [[ $EUID -eq 0 ]] || \
+    die 'run real migrations with sudo'
+[[ -d $PAYLOAD_ROOT ]] || die "migration payload is missing: $PAYLOAD_ROOT"
+
+os_release=$(root_path /etc/os-release)
+legacy_release=$(root_path /etc/mylastarch-release)
+legacy_conversion=$(root_path /etc/mylastarch-conversion)
+[[ -r $os_release ]] || die 'cannot read /etc/os-release'
+
+source_id=$(sed -n 's/^ID=//p' "$os_release" | head -n1 | tr -d '"')
+case $source_id in
+    sunisupos)
+        printf 'This computer already identifies as SunisUpOS.\n'
+        exit 0
+        ;;
+    mylastarch) source_kind=full ;;
+    arch|archlinux)
+        [[ -e $legacy_release || -e $legacy_conversion ]] || \
+            die 'this Arch system has no MYLASTARCH conversion marker'
+        source_kind=converted
+        ;;
+    *)
+        if [[ -e $legacy_release && -e $legacy_conversion ]]; then source_kind=converted
+        else die "unsupported source system ID: $source_id"; fi
+        ;;
+esac
+
+if [[ $MODE == auto ]]; then
+    if [[ $source_kind == full ]]; then
+        MODE=full
+    elif [[ -t 0 ]]; then
+        printf '\nConverted Arch KDE system detected.\n'
+        printf '  1) Update the SunisUpOS desktop layer and retain Arch identity (recommended)\n'
+        printf '  2) Adopt complete SunisUpOS identity\n'
+        read -r -p 'Choose [1]: ' choice
+        case ${choice:-1} in 1) MODE=desktop ;; 2) MODE=full ;; *) die 'invalid choice' ;; esac
+    else
+        MODE=desktop
+    fi
+fi
+
+stamp=$(date +%Y%m%d-%H%M%S)
+backup_root=$(root_path "/var/backups/sunisupos-migration/$stamp")
+
+backup() {
+    local destination=$1 relative=${1#/}
+    destination=$(root_path "$destination")
+    [[ -e $destination || -L $destination ]] || return 0
+    run install -d -m 0700 "$backup_root/$(dirname "$relative")"
+    run cp -a -- "$destination" "$backup_root/$relative"
+}
+
+install_payload() {
+    local relative=$1 mode=${2:-0644}
+    local source="$PAYLOAD_ROOT/$relative" destination
+    destination=$(root_path "/$relative")
+    [[ -f $source ]] || die "payload file is missing: $relative"
+    backup "/$relative"
+    run install -D -m "$mode" "$source" "$destination"
+}
+
+remove_legacy_file() {
+    local relative=$1 destination
+    destination=$(root_path "$relative")
+    [[ -e $destination || -L $destination ]] || return 0
+    backup "$relative"
+    run rm -f -- "$destination"
+}
+
+update_ini_value_if_legacy() {
+    local file=$1 section=$2 key=$3 old_pattern=$4 new_value=$5
+    [[ -f $file ]] || return 0
+    grep -Eq "$old_pattern" "$file" || return 0
+    backup "${file#${TARGET_ROOT%/}}"
+    if (( DRY_RUN )); then
+        printf '  + update %s in %s to %s\n' "$key" "$file" "$new_value"
+    else
+        kwriteconfig6 --file "$file" --group "$section" --key "$key" "$new_value"
+    fi
+}
+
+discover_users() {
+    if [[ -n $TARGET_USER ]]; then
+        getent passwd "$TARGET_USER" | awk -F: '$3 >= 1000 && $3 <= 60000 {print $1":"$3":"$4":"$6}'
+        return
+    fi
+    if [[ $TARGET_ROOT == / ]]; then
+        getent passwd | awk -F: '$3 >= 1000 && $3 <= 60000 && $6 ~ /^\// {print $1":"$3":"$4":"$6}'
+    else
+        awk -F: -v root="${TARGET_ROOT%/}" '$3 >= 1000 && $3 <= 60000 && $6 ~ /^\// {print $1":"$3":"$4":"root $6}' "$(root_path /etc/passwd)"
+    fi
+}
+
+log "Detected $source_kind source; migration mode: $MODE"
+printf 'Backup directory: %s\n' "$backup_root"
+
+log 'Installing SunisUpOS identity markers and shared artwork'
+install_payload etc/sunisupos-release
+for relative in \
+    usr/share/wallpapers/SunisUpOS/metadata.desktop \
+    usr/share/wallpapers/SunisUpOS/contents/config \
+    usr/share/wallpapers/SunisUpOS/contents/images/sunisupos.png \
+    usr/share/wallpapers/SunisUpOS/contents/images/sunisupos.svg \
+    usr/share/icons/hicolor/scalable/apps/sunisupos.svg \
+    usr/share/doc/sunisupos/welcome.html; do
+    install_payload "$relative"
+done
+install_payload usr/local/bin/sunisupos-welcome 0755
+install_payload usr/local/bin/mylastarch-welcome 0755
+
+if [[ $MODE == full ]]; then
+    log 'Applying complete SunisUpOS operating-system identity'
+    install_payload etc/os-release
+    backup /etc/lsb-release
+    run install -m 0644 "$PAYLOAD_ROOT/etc/sunisupos-release" "$(root_path /etc/lsb-release)"
+else
+    log 'Retaining the existing Arch Linux operating-system identity'
+fi
+
+log 'Installing SunisUpOS commands, hooks, and safeguards'
+for relative in \
+    usr/local/bin/sunisupos-dolphin-action \
+    usr/local/bin/mylastarch-dolphin-action \
+    usr/local/bin/sunisupos-hwtool \
+    usr/local/sbin/sunisupos-grub-kernel-titles \
+    usr/local/sbin/sunisupos-refresh-grub \
+    usr/local/sbin/sunisupos-arch-update-safety \
+    usr/local/sbin/mylastarch-grub-kernel-titles \
+    usr/local/sbin/mylastarch-refresh-grub \
+    usr/local/sbin/mylastarch-arch-update-safety; do
+    install_payload "$relative" 0755
+done
+for relative in \
+    etc/pacman.d/hooks/95-sunisupos-grub-kernel-titles.hook \
+    etc/pacman.d/hooks/96-sunisupos-arch-update-safety.hook \
+    etc/pacman.d/hooks/97-sunisupos-refresh-grub.hook \
+    etc/systemd/system/sunisupos-arch-update-safety.service; do
+    install_payload "$relative"
+done
+for relative in \
+    usr/share/kio/servicemenus/mylastarch-actions.desktop \
+    usr/share/kio/servicemenus/mylastarch-convert-image.desktop \
+    usr/share/kio/servicemenus/mylastarch-hidden-files.desktop; do
+    install_payload "$relative" 0755
+done
+remove_legacy_file /etc/pacman.d/hooks/95-mylastarch-grub-kernel-titles.hook
+remove_legacy_file /etc/pacman.d/hooks/96-mylastarch-arch-update-safety.hook
+remove_legacy_file /etc/pacman.d/hooks/97-mylastarch-refresh-grub.hook
+remove_legacy_file /etc/systemd/system/mylastarch-arch-update-safety.service
+remove_legacy_file /etc/systemd/system/multi-user.target.wants/mylastarch-arch-update-safety.service
+
+log 'Updating known MYLASTARCH desktop defaults without replacing custom choices'
+while IFS=: read -r user uid gid home; do
+    [[ -n $user && -d $home ]] || continue
+    splash_dir="$home/.local/share/plasma/look-and-feel/sunisupos"
+    backup "$splash_dir"
+    run install -d -m 0755 "$splash_dir"
+    run cp -a -- "$PAYLOAD_ROOT/etc/skel/.local/share/plasma/look-and-feel/sunisupos/." "$splash_dir/"
+    if (( ! DRY_RUN )); then chown -R "$uid:$gid" "$splash_dir"; fi
+
+    autostart="$home/.config/autostart/sunisupos-welcome.desktop"
+    backup "${autostart#${TARGET_ROOT%/}}"
+    run install -D -m 0644 \
+        "$PAYLOAD_ROOT/etc/skel/.config/autostart/sunisupos-welcome.desktop" \
+        "$autostart"
+    if (( ! DRY_RUN )); then chown "$uid:$gid" "$autostart"; fi
+
+    update_ini_value_if_legacy "$home/.config/ksplashrc" KSplash Theme \
+        '^Theme=(archsimpleblue|mylastarch)' sunisupos
+
+    plasma_config="$home/.config/plasma-org.kde.plasma.desktop-appletsrc"
+    if [[ -f $plasma_config ]] && grep -q '/wallpapers/MyLastArch/' "$plasma_config"; then
+        backup "${plasma_config#${TARGET_ROOT%/}}"
+        if (( DRY_RUN )); then
+            printf '  + replace the legacy MYLASTARCH wallpaper path in %s\n' "$plasma_config"
+        else
+            sed -i 's#/usr/share/wallpapers/MyLastArch/contents/images/mylastarch\.png#/usr/share/wallpapers/SunisUpOS/contents/images/sunisupos.png#g' "$plasma_config"
+            chown "$uid:$gid" "$plasma_config"
+        fi
+    fi
+done < <(discover_users)
+
+log 'Updating defaults for users created later'
+skel=$(root_path /etc/skel)
+run install -d -m 0755 "$skel/.local/share/plasma/look-and-feel/sunisupos"
+run cp -a -- "$PAYLOAD_ROOT/etc/skel/.local/share/plasma/look-and-feel/sunisupos/." "$skel/.local/share/plasma/look-and-feel/sunisupos/"
+install_payload etc/skel/.config/ksplashrc
+install_payload etc/skel/.config/kscreenlockerrc
+install_payload etc/skel/.config/autostart/sunisupos-welcome.desktop
+
+if [[ $TARGET_ROOT == / ]]; then
+    display_manager=$(readlink -f /etc/systemd/system/display-manager.service 2>/dev/null || true)
+    if [[ ${display_manager##*/} == plasmalogin.service ]]; then
+        log 'Updating the Plasma Login Manager background'
+        remove_legacy_file /etc/plasmalogin.conf.d/10-mylastarch-wallpaper.conf
+        remove_legacy_file /etc/systemd/system/plasmalogin.service.d/mylastarch-wallpaper.conf
+        install_payload etc/plasmalogin.conf.d/10-sunisupos-wallpaper.conf
+        install_payload etc/systemd/system/plasmalogin.service.d/sunisupos-wallpaper.conf
+        install_payload etc/systemd/system/plm-wallpaper-sync.service
+        install_payload usr/local/libexec/plm-wallpaper-sync 0755
+        install_payload var/lib/plasmalogin/wallpapers/sunisupos.jpg
+    fi
+
+    if (( DRY_RUN )); then
+        printf '  + systemctl daemon-reload\n'
+        printf '  + systemctl enable sunisupos-arch-update-safety.service\n'
+    else
+        systemctl daemon-reload
+        systemctl enable sunisupos-arch-update-safety.service
+    fi
+fi
+
+log 'Writing the migration record'
+marker=$(root_path /etc/sunisupos-migration)
+backup /etc/sunisupos-migration
+if (( DRY_RUN )); then
+    printf '  + write migration record to %s\n' "$marker"
+else
+    if [[ ! -e $legacy_release ]]; then
+        printf 'LegacyIdentity=MYLASTARCH\nPreservedFor=SunisUpOS migration history\n' \
+            > "$legacy_release"
+        chmod 0644 "$legacy_release"
+    fi
+    {
+        printf 'MigratedFrom=%s\n' "$source_id"
+        printf 'SourceKind=%s\n' "$source_kind"
+        printf 'Mode=%s\n' "$MODE"
+        printf 'MigratedAt=%s\n' "$(date --iso-8601=seconds)"
+    } > "$marker"
+    chmod 0644 "$marker"
+fi
+
+if (( DRY_RUN )); then
+    printf '\nSunisUpOS migration preview completed. No files were changed.\n'
+else
+    printf '\nSunisUpOS migration completed successfully.\n'
+fi
+printf 'Legacy MYLASTARCH markers were preserved for compatibility.\n'
+if [[ $TARGET_ROOT == / ]]; then
+    printf 'Reboot after a real migration to load the updated session and services.\n'
+fi
