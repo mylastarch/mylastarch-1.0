@@ -235,7 +235,7 @@ plugin=org.kde.plasma.folder
 wallpaperplugin=org.kde.image
 
 [Containments][213][Wallpaper][org.kde.image][General]
-Image=file:///usr/share/wallpapers/MyLastArch/contents/images/mylastarch.png
+Image=file:///usr/share/wallpapers/SunisUpOS/contents/images/sunisupos.png
 
 [ScreenMapping]
 itemsOnDisabledScreens=

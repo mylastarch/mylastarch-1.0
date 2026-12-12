@@ -1,0 +1,19 @@
+{
+  "KPackageStructure": "Plasma/LookAndFeel",
+  "KPlugin": {
+    "Authors": [
+      {
+        "Email": "mylastarch@dccathome.com",
+        "Name": "SunisUpOS"
+      }
+    ],
+    "Description": "SunisUpOS Plasma startup splash",
+    "Id": "sunisupos",
+    "License": "GPL-3.0-or-later",
+    "Name": "SunisUpOS",
+    "Website": "https://www.dccwebsite.com/mylastarch"
+  },
+  "Keywords": "Desktop;Workspace;Appearance;Splash;Startup;SunisUpOS;",
+  "X-Plasma-APIVersion": "2",
+  "X-Plasma-MainScript": "default"
+}

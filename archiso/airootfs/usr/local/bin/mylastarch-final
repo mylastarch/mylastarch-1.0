@@ -19,7 +19,7 @@ cp -aT /etc/skel/ /root/
 echo "Cleanup autologin root"
 echo "#################################"
 rm -rf /etc/systemd/system/getty@tty1.service.d
-rm -f /etc/plasmalogin.conf.d/10-mylastarch-live-autologin.conf
+rm -f /etc/plasmalogin.conf.d/10-sunisupos-live-autologin.conf
 
 echo "Setting editor to nano"
 echo "#################################"

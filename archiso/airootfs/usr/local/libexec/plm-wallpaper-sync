@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-destination="/var/lib/plasmalogin/wallpapers/01.jpg"
+destination="/var/lib/plasmalogin/wallpapers/sunisupos.jpg"
 destination_dir="${destination%/*}"
 maximum_size=$((100 * 1024 * 1024))
 best_source=""
@@ -60,11 +60,10 @@ if [[ -f "$destination" ]] && cmp -s -- "$best_source" "$destination"; then
     exit 0
 fi
 
-temporary="$(mktemp -p "$destination_dir" .01.jpg.XXXXXX)"
+temporary="$(mktemp -p "$destination_dir" .sunisupos.jpg.XXXXXX)"
 trap 'rm -f -- "$temporary"' EXIT
 cp --reflink=auto -- "$best_source" "$temporary"
 chown plasmalogin:plasmalogin "$temporary"
 chmod 0644 "$temporary"
 mv -f -- "$temporary" "$destination"
 trap - EXIT
-

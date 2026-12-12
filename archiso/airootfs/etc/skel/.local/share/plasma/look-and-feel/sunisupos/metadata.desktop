@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=SunisUpOS
+Comment=SunisUpOS Plasma startup splash
+Type=Service
+X-KDE-ServiceTypes=Plasma/LookAndFeel
+X-KDE-PluginInfo-Author=SunisUpOS
+X-KDE-PluginInfo-Email=mylastarch@dccathome.com
+X-KDE-PluginInfo-License=GPL-3.0-or-later
+X-KDE-PluginInfo-Name=sunisupos
+X-KDE-PluginInfo-Website=https://www.dccwebsite.com/mylastarch
+X-KDE-fallbackPackage=org.kde.breeze.desktop
+X-Plasma-MainScript=defaults
