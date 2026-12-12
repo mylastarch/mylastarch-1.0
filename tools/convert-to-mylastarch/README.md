@@ -1,13 +1,15 @@
-# Convert an installed KDE system to MyLastArch
+# Convert an installed KDE system to SunisUpOS
 
-This toolkit applies the reusable parts of the MyLastArch ISO profile to an
+This toolkit applies the reusable parts of the SunisUpOS ISO profile to an
 existing **Arch Linux or Arch-based KDE Plasma installation**. It installs the
 desktop packages, Cairo-Dock and its saved theme, Plasma defaults, wallpaper,
 Dolphin actions, and hardware/printing services. The existing bootloader is
 preserved by default.
 
-The converter adds `/etc/mylastarch-release` as an identity marker, but keeps
-Arch's package-managed `/etc/os-release` intact so system upgrades remain safe.
+The converter installs `/etc/sunisupos-release` and preserves
+`/etc/mylastarch-release` plus `/etc/mylastarch-conversion` as compatibility
+and future migration markers. It keeps Arch's package-managed
+`/etc/os-release` intact so desktop-layer conversions remain safe.
 
 Live-image-only settings are deliberately excluded: Calamares, live-user
 autologin, passwordless global Polkit, volatile journals, ISO networking, and
@@ -25,9 +27,9 @@ The normal command displays a numbered menu:
 
 ```text
 1) Preview conversion; keep the current display manager
-2) Install MyLastArch; keep the current display manager
+2) Install SunisUpOS; keep the current display manager
 3) Preview conversion; migrate SDDM to Plasma Login Manager
-4) Install MyLastArch; migrate SDDM to Plasma Login Manager
+4) Install SunisUpOS; migrate SDDM to Plasma Login Manager
 5) Install desktop essentials only; keep the display manager
 Q) Quit without making changes
 ```
@@ -41,13 +43,13 @@ Useful variants:
 # Desktop essentials only
 sudo ./tools/convert-to-mylastarch/convert-to-mylastarch.sh --user YOUR_NAME --no-apps
 
-# Explicitly opt in to MyLastArch GRUB behavior and update hooks
+# Explicitly opt in to SunisUpOS GRUB behavior and update hooks
 sudo ./tools/convert-to-mylastarch/convert-to-mylastarch.sh --user YOUR_NAME --configure-grub
 
 # Use only repositories already configured on the computer
 sudo ./tools/convert-to-mylastarch/convert-to-mylastarch.sh --user YOUR_NAME --no-repo
 
-# Keep the MyLastArch repository enabled after conversion
+# Keep the SunisUpOS repository enabled after conversion
 sudo ./tools/convert-to-mylastarch/convert-to-mylastarch.sh --user YOUR_NAME --repo-mode keep
 
 # Do not install or use Yay for optional AUR packages
@@ -67,13 +69,13 @@ An existing display manager is also preserved; Plasma Login Manager and SDDM
 are not replaced with one another when a working `display-manager.service`
 alias is already configured.
 
-The converter does not install the MyLastArch Viper GRUB theme and does not
+The converter does not install a GRUB theme and does not
 modify the bootloader during normal interactive conversions. Advanced users
-may pass `--configure-grub` to apply the reusable MyLastArch GRUB settings and
+may pass `--configure-grub` to apply the reusable SunisUpOS GRUB settings and
 kernel-update hooks when GRUB is already installed. Other bootloaders remain
 untouched.
 
-When Plasma Login Manager is active, the converter installs the MyLastArch
+When Plasma Login Manager is active, the converter installs the SunisUpOS
 login background and wallpaper-sync service. The branded wallpaper is the
 fallback; when Variety has selected a valid user wallpaper, the login manager
 uses that image on the next boot. Other display managers are left untouched.
@@ -101,7 +103,7 @@ configuration remain installed for easy restoration. Vivaldi uses automatic
 Ozone platform selection so the same configuration works in both X11 and
 Wayland Plasma sessions. The converter never distributes or replaces a full
 Vivaldi profile. Interactive installations ask whether to preserve an existing
-profile (the default) or merge only the MyLastArch new-tab and DuckDuckGo
+profile (the default) or merge only the SunisUpOS new-tab and DuckDuckGo
 defaults. Bookmarks, passwords, extensions, history, sessions, and other
 preferences remain in place. Vivaldi must be closed for the optional merge; if
 it is running, the merge is safely skipped with a warning.
@@ -110,7 +112,7 @@ The converter also supplies a Plasma-visible XScreenSaver Settings launcher,
 because the upstream desktop file deliberately hides itself in KDE. If the
 optional Arch Update package is unavailable, its copied tray autostart entry is
 disabled instead of leaving a broken startup item.
-The configured XScreenSaver image directory and its MyLastArch image are
+The configured XScreenSaver image directory and its SunisUpOS image are
 installed under `/usr/share/backgrounds/mylastarch/xscreensaver-images/`, so
 image-based savers do not fall back to color bars.
 
@@ -142,19 +144,19 @@ converter.
 ## Package sources
 
 Interactive installations ask two independent questions. The first selects
-whether the MyLastArch repository is used temporarily, kept enabled, or not
+whether the SunisUpOS repository is used temporarily, kept enabled, or not
 used. Temporary use is the recommended default: the converter installs its
 prebuilt packages and then removes only the repository section it added from
 `/etc/pacman.conf`. The trusted signing key remains installed.
 
 The second question controls Yay for future AUR updates and repository
 fallbacks. The converter always installs packages available through pacman
-first, installs `yay-bin` from the MyLastArch repository when requested, and
+first, installs `yay-bin` from the SunisUpOS repository when requested, and
 runs Yay as the desktop user only when a listed package is unavailable through
 pacman. Declining Yay does not prevent the core Plasma conversion; unavailable
 community packages are listed instead.
 The interactive screen displays this package list before asking, and the
-installation log identifies whether each group is handled by pacman/MyLastArch
+installation log identifies whether each group is handled by pacman/SunisUpOS
 or Yay/AUR. Gittyup is intentionally excluded because it is a specialized,
 time-consuming developer application rather than a general desktop component.
 Pamac is also excluded because its all-features AUR dependency chain pulls in
@@ -163,7 +165,7 @@ appropriate for a general KDE conversion.
 Master PDF Editor is excluded because the available package redistributes an
 old proprietary release with a custom license. Arch Linux Tweak Tool is also
 excluded because it requires an additional third-party repository and is not a
-core part of the MyLastArch desktop experience.
+core part of the SunisUpOS desktop experience.
 Each AUR package is installed in its own transaction, so a failed or cancelled
 package is reported without preventing the rest of the conversion from
 finishing. When `nss-mdns` is installed, the converter enables its NSS hosts

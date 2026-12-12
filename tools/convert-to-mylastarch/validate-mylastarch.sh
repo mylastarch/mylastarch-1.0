@@ -17,11 +17,11 @@ check() {
 check "KDE Plasma is installed" pacman -Q plasma-workspace
 check "Cairo-Dock is installed" command -v cairo-dock
 check "Cairo-Dock autostarts" test -f "$TARGET_HOME/.config/autostart/cairo-dock.desktop"
-check "MyLastArch Cairo-Dock theme exists" test -f "$TARGET_HOME/.config/cairo-dock/current_theme/cairo-dock.conf"
-check "MyLastArch Plasma layout exists" test -f "$TARGET_HOME/.config/plasma-org.kde.plasma.desktop-appletsrc"
-check "MyLastArch top panel is configured" grep -q '^location=3$' "$TARGET_HOME/.config/plasma-org.kde.plasma.desktop-appletsrc"
-check "MyLastArch splash is configured" grep -q '^Theme=archsimpleblue$' "$TARGET_HOME/.config/ksplashrc"
-check "MyLastArch splash theme exists" test -f "$TARGET_HOME/.local/share/plasma/look-and-feel/archsimpleblue/metadata.json"
+check "SunisUpOS Cairo-Dock theme exists" test -f "$TARGET_HOME/.config/cairo-dock/current_theme/cairo-dock.conf"
+check "SunisUpOS Plasma layout exists" test -f "$TARGET_HOME/.config/plasma-org.kde.plasma.desktop-appletsrc"
+check "SunisUpOS top panel is configured" grep -q '^location=3$' "$TARGET_HOME/.config/plasma-org.kde.plasma.desktop-appletsrc"
+check "SunisUpOS splash is configured" grep -q '^Theme=sunisupos$' "$TARGET_HOME/.config/ksplashrc"
+check "SunisUpOS splash theme exists" test -f "$TARGET_HOME/.local/share/plasma/look-and-feel/sunisupos/metadata.json"
 check "XScreenSaver settings are visible in Plasma" test -f "$TARGET_HOME/.local/share/applications/mylastarch-xscreensaver-settings.desktop"
 check "XScreenSaver image directory is populated" test -f /usr/share/backgrounds/mylastarch/xscreensaver-images/clouds.jpg
 check "Dolphin uses the full-width status bar" grep -q '^ShowStatusBar=FullWidth$' "$TARGET_HOME/.config/dolphinrc"
@@ -43,8 +43,10 @@ if pacman -Q plank >/dev/null 2>&1 || pacman -Q plank-reloaded-git >/dev/null 2>
     fi
 fi
 check "Vivaldi uses automatic X11/Wayland selection" grep -q '^--ozone-platform-hint=auto$' "$TARGET_HOME/.config/vivaldi-stable.conf"
-check "MyLastArch wallpaper exists" test -f /usr/share/wallpapers/MyLastArch/contents/images/mylastarch.png
-check "Dolphin actions are installed" test -x /usr/local/bin/mylastarch-dolphin-action
+check "SunisUpOS wallpaper exists" test -f /usr/share/wallpapers/SunisUpOS/contents/images/sunisupos.png
+check "Dolphin actions are installed" test -x /usr/local/bin/sunisupos-dolphin-action
+check "SunisUpOS release marker exists" test -f /etc/sunisupos-release
+check "Legacy conversion marker is preserved" test -f /etc/mylastarch-release
 check "Bluetooth is enabled" systemctl is-enabled bluetooth.service
 check "Printing is enabled" systemctl is-enabled cups.service
 if pacman -Q nss-mdns >/dev/null 2>&1; then
@@ -53,8 +55,8 @@ fi
 
 display_manager=$(readlink -f /etc/systemd/system/display-manager.service 2>/dev/null || true)
 if [[ ${display_manager##*/} == plasmalogin.service ]]; then
-    check "Plasma Login Manager background is configured" grep -q '/var/lib/plasmalogin/wallpapers/01.jpg' /etc/plasmalogin.conf.d/10-mylastarch-wallpaper.conf
-    check "Plasma Login Manager background exists" test -f /var/lib/plasmalogin/wallpapers/01.jpg
+    check "Plasma Login Manager background is configured" grep -q '/var/lib/plasmalogin/wallpapers/sunisupos.jpg' /etc/plasmalogin.conf.d/10-sunisupos-wallpaper.conf
+    check "Plasma Login Manager background exists" test -f /var/lib/plasmalogin/wallpapers/sunisupos.jpg
     check "Plasma Login Manager wallpaper sync is installed" test -x /usr/local/libexec/plm-wallpaper-sync
 fi
 
@@ -62,4 +64,4 @@ if (( failures )); then
     printf '\n%d validation check(s) failed.\n' "$failures" >&2
     exit 1
 fi
-printf '\nMyLastArch conversion validation passed.\n'
+printf '\nSunisUpOS conversion validation passed.\n'

@@ -24,15 +24,15 @@ usage() {
     cat <<'EOF'
 Usage: sudo ./tools/convert-to-mylastarch/convert-to-mylastarch.sh [options]
 
-Turn an installed Arch Linux KDE Plasma system into MyLastArch.
+Turn an installed Arch Linux KDE Plasma system into SunisUpOS.
 With no operational options, an interactive menu is displayed.
 
 Options:
   --user NAME       User whose desktop will be configured (default: SUDO_USER)
   --no-apps         Do not install the optional application collection
-  --configure-grub  Opt in to MyLastArch GRUB settings and hooks
+  --configure-grub  Opt in to SunisUpOS GRUB settings and hooks
   --no-grub         Preserve the existing bootloader (default)
-  --repo-mode MODE  MyLastArch repository policy: temporary, keep, or none
+  --repo-mode MODE  SunisUpOS repository policy: temporary, keep, or none
   --no-repo         Alias for --repo-mode none
   --install-yay     Install/use yay-bin for optional AUR packages (default)
   --no-yay          Do not install optional AUR packages
@@ -41,7 +41,7 @@ Options:
   --keep-display-manager
                     Preserve the active display manager (default)
   --apply-vivaldi-defaults
-                    Apply only the MyLastArch new-tab and search defaults
+                    Apply only the SunisUpOS new-tab and search defaults
   --preserve-vivaldi
                     Preserve an existing Vivaldi profile (default)
   --dry-run         Print actions without changing the computer
@@ -124,20 +124,20 @@ show_main_menu() {
     current_unit=${resolved##*/}
     printf '\n'
     printf '%s\n' '##################################################################'
-    printf '%s\n' '                 MYLASTARCH CONVERTER MENU'
+    printf '%s\n' '                 SUNISUPOS CONVERTER MENU'
     printf '%s\n' '##################################################################'
     printf '  Existing desktop user : %s (the converter never creates users)\n' "$TARGET_USER"
     printf '  Detected display manager: %s\n' "${current_unit:-none}"
     printf '%s\n' '##################################################################'
     if [[ $current_unit == sddm.service ]]; then
         printf '%s\n' '  1) Preview conversion; keep SDDM'
-        printf '%s\n' '  2) Install MyLastArch; keep SDDM'
+        printf '%s\n' '  2) Install SunisUpOS; keep SDDM'
         printf '%s\n' '  3) Preview conversion; migrate SDDM to Plasma Login Manager'
-        printf '%s\n' '  4) Install MyLastArch; migrate SDDM to Plasma Login Manager'
+        printf '%s\n' '  4) Install SunisUpOS; migrate SDDM to Plasma Login Manager'
         printf '%s\n' '  5) Install desktop essentials only; keep SDDM'
     else
         printf '%s\n' '  1) Preview conversion; preserve the detected display manager'
-        printf '%s\n' '  2) Install MyLastArch; preserve the detected display manager'
+        printf '%s\n' '  2) Install SunisUpOS; preserve the detected display manager'
         printf '%s\n' '  3) Install desktop essentials only; preserve the display manager'
     fi
     printf '%s\n' '  Q) Quit without making changes'
@@ -171,7 +171,7 @@ choose_package_sources() {
     printf '\n%s\n' '##################################################################'
     printf '%s\n' '              PACKAGE SOURCE AND UPDATE CHOICES'
     printf '%s\n' '##################################################################'
-    printf '%b%s%b\n' "$BOLD" 'Optional packages checked in MyLastArch first, then the AUR:' "$RESET"
+    printf '%b%s%b\n' "$BOLD" 'Optional packages checked in SunisUpOS first, then the AUR:' "$RESET"
     while IFS= read -r package; do
         package=${package%%#*}; package=${package//[[:space:]]/}
         [[ -n $package ]] && printf '%b  - %s%b\n' "$CYAN" "$package" "$RESET"
@@ -179,9 +179,9 @@ choose_package_sources() {
     printf '%b%s%b\n' "$CYAN" '  - yay-bin (installed when Yay is requested and not already present)' "$RESET"
     printf '%b%s%b\n' "$YELLOW" 'You may uninstall any of these packages after conversion.' "$RESET"
     printf '%s\n' '##################################################################'
-    printf '%s\n' 'MyLastArch repository policy:'
+    printf '%s\n' 'SunisUpOS repository policy:'
     printf '%s\n' '  1) Use during conversion, then remove it (recommended)'
-    printf '%s\n' '  2) Enable it and keep it for MyLastArch-specific updates'
+    printf '%s\n' '  2) Enable it and keep it for SunisUpOS-specific updates'
     printf '%s\n' '  3) Do not enable it; unavailable packages will be skipped'
     read -r -p 'Enter a choice [1]: ' choice
     case ${choice:-1} in
@@ -204,8 +204,8 @@ choose_package_sources() {
     (( INSTALL_APPS )) || return 0
     printf '\n%s\n' 'Vivaldi preferences:'
     printf '%s\n' '  1) Preserve an existing Vivaldi profile (recommended)'
-    printf '%s\n' '     MyLastArch defaults are used only when no profile exists.'
-    printf '%s\n' '  2) Apply the MyLastArch new-tab and DuckDuckGo defaults'
+    printf '%s\n' '     SunisUpOS defaults are used only when no profile exists.'
+    printf '%s\n' '  2) Apply the SunisUpOS new-tab and DuckDuckGo defaults'
     printf '%s\n' '     Bookmarks, passwords, extensions, history, and tabs are preserved.'
     read -r -p 'Enter a choice [1]: ' choice
     case ${choice:-1} in
@@ -223,7 +223,7 @@ fi
 phase "Preflight checks" \
     "Confirming this is an Arch-based system" \
     "Checking the target user and converter payload"
-[[ $EUID -eq 0 ]] || die "run this script with sudo"
+(( DRY_RUN )) || [[ $EUID -eq 0 ]] || die "run real conversions with sudo"
 [[ -r /etc/arch-release ]] || die "only Arch Linux and Arch-based installations are supported"
 command -v pacman >/dev/null || die "pacman was not found"
 [[ -d $AIROOTFS ]] || die "run this script from a complete mylastarch-1.0 checkout"
@@ -321,7 +321,7 @@ install_available_packages() {
     done < "$manifest"
     if ((${#available[@]})); then run pacman -S --needed --noconfirm "${available[@]}"; fi
     if ((${#preserved[@]})); then warn "$label packages skipped to preserve installed software/providers: ${preserved[*]}"; fi
-    if ((${#deferred[@]})); then warn "$label package availability will be resolved after the MyLastArch repository is enabled: ${deferred[*]}"; fi
+    if ((${#deferred[@]})); then warn "$label package availability will be resolved after the SunisUpOS repository is enabled: ${deferred[*]}"; fi
     if ((${#missing[@]})); then warn "$label packages not found in enabled repositories: ${missing[*]}"; fi
     return 0
 }
@@ -332,11 +332,11 @@ configure_repo() {
     local new_fingerprint='8AAE0E318E1D0CC67E0701D61586944F88E28C65'
 
     [[ $REPO_MODE != none ]] || {
-        log "Continuing without the MyLastArch repository"
+        log "Continuing without the SunisUpOS repository"
         return 0
     }
     if ! grep -q '^\[mylastarch_repo\]' /etc/pacman.conf; then
-        log "Trusting and enabling the MyLastArch repository"
+        log "Trusting and enabling the SunisUpOS repository"
         [[ -f $transition_keyring ]] || die "missing public-key file: $transition_keyring"
         run pacman-key --add "$transition_keyring"
         run pacman-key --lsign-key "$old_fingerprint"
@@ -353,7 +353,7 @@ configure_repo() {
     elif [[ $REPO_MODE == temporary ]]; then
         backup_path /etc/pacman.conf
         REPO_ADDED=1
-        log "Using the existing MyLastArch repository temporarily; it will be removed when finished"
+        log "Using the existing SunisUpOS repository temporarily; it will be removed when finished"
     fi
     run pacman -Sy
 }
@@ -361,10 +361,10 @@ configure_repo() {
 remove_temporary_repo() {
     [[ $REPO_MODE == temporary ]] || return 0
     if (( ! REPO_ADDED )); then
-        log "The MyLastArch repository was already configured; leaving it unchanged"
+        log "The SunisUpOS repository was already configured; leaving it unchanged"
         return 0
     fi
-    log "Removing the temporary MyLastArch repository from pacman.conf"
+    log "Removing the temporary SunisUpOS repository from pacman.conf"
     if (( DRY_RUN )); then
         printf '  + remove the [mylastarch_repo] section added during this run\n'
         REPO_ADDED=0
@@ -392,7 +392,7 @@ install_community_packages() {
     done < "$SCRIPT_DIR/packages-aur.txt"
 
     if ((${#repo_packages[@]})); then
-        log "Installing optional packages through pacman/MyLastArch: ${repo_packages[*]}"
+        log "Installing optional packages through pacman/SunisUpOS: ${repo_packages[*]}"
         run pacman -S --needed --noconfirm "${repo_packages[@]}"
     fi
     if ((${#aur_packages[@]})); then
@@ -418,7 +418,7 @@ install_community_packages() {
     if ((${#skipped[@]})); then
         SKIPPED_COMMUNITY+=("${skipped[@]}")
         warn "optional community packages not installed: ${skipped[*]}"
-        printf '  These applications can be installed later after enabling the MyLastArch\n'
+        printf '  These applications can be installed later after enabling the SunisUpOS\n'
         printf '  repository or installing an AUR helper: %s\n' "${skipped[*]}"
     fi
 }
@@ -467,9 +467,9 @@ show_package_source_summary() {
     local mylastarch_only=()
     printf '\nPACKAGE SOURCES AND FUTURE UPDATES:\n'
     case $REPO_MODE in
-        temporary) printf '  MyLastArch repository: removed after installation\n' ;;
-        keep) printf '  MyLastArch repository: kept enabled for future updates\n' ;;
-        none) printf '  MyLastArch repository: not enabled\n' ;;
+        temporary) printf '  SunisUpOS repository: removed after installation\n' ;;
+        keep) printf '  SunisUpOS repository: kept enabled for future updates\n' ;;
+        none) printf '  SunisUpOS repository: not enabled\n' ;;
     esac
     if command -v yay >/dev/null 2>&1; then
         printf '  AUR support: yay is installed; matching foreign packages can be updated\n'
@@ -481,7 +481,7 @@ show_package_source_summary() {
             [[ $package == mylastarch-* ]] && mylastarch_only+=("$package")
         done < <(pacman -Qq 2>/dev/null || true)
         if ((${#mylastarch_only[@]})); then
-            printf '  MyLastArch-only packages need the repository re-enabled to update:\n'
+            printf '  Compatibility-repository packages need it re-enabled to update:\n'
             printf '    %s\n' "${mylastarch_only[*]}"
         fi
     fi
@@ -548,7 +548,7 @@ migrate_sddm_autologin() {
     session=${session:-plasma}
     if [[ $session != *.desktop ]]; then session="${session}.desktop"; fi
     relogin=${relogin:-false}
-    destination=/etc/plasmalogin.conf.d/20-mylastarch-autologin.conf
+    destination=/etc/plasmalogin.conf.d/20-sunisupos-autologin.conf
     backup_path "$destination"
     if (( DRY_RUN )); then
         printf '  + preserve autologin for user %s with session %s\n' "$user" "$session"
@@ -670,7 +670,7 @@ configure_plasma_login_manager() {
         return 0
     fi
 
-    log "Installing the MyLastArch Plasma Login Manager background"
+    log "Installing the SunisUpOS Plasma Login Manager background"
     if (( ! DRY_RUN )); then
         getent passwd plasmalogin >/dev/null || die "the plasmalogin service account is missing"
         getent group plasmalogin >/dev/null || die "the plasmalogin service group is missing"
@@ -679,21 +679,25 @@ configure_plasma_login_manager() {
     recover_sddm_autologin_if_needed
     remove_legacy_plm_wallpaper_config
 
-    copy_system_file etc/plasmalogin.conf.d/10-mylastarch-wallpaper.conf 644
+    # These names were written only by earlier converter releases. Back them
+    # up before removing them so the SunisUpOS drop-ins are authoritative.
+    backup_path /etc/plasmalogin.conf.d/10-mylastarch-wallpaper.conf
+    backup_path /etc/systemd/system/plasmalogin.service.d/mylastarch-wallpaper.conf
+    run rm -f -- \
+        /etc/plasmalogin.conf.d/10-mylastarch-wallpaper.conf \
+        /etc/systemd/system/plasmalogin.service.d/mylastarch-wallpaper.conf
+
+    copy_system_file etc/plasmalogin.conf.d/10-sunisupos-wallpaper.conf 644
     copy_system_file usr/local/libexec/plm-wallpaper-sync 755
     copy_system_file etc/systemd/system/plm-wallpaper-sync.service 644
-    copy_system_file etc/systemd/system/plasmalogin.service.d/mylastarch-wallpaper.conf 644
+    copy_system_file etc/systemd/system/plasmalogin.service.d/sunisupos-wallpaper.conf 644
 
-    backup_path /var/lib/plasmalogin/wallpapers/01.jpg
-    backup_path /var/lib/plasmalogin/wallpapers/01-org.jpg
+    backup_path /var/lib/plasmalogin/wallpapers/sunisupos.jpg
     run install -d -m 0750 -o plasmalogin -g plasmalogin \
         /var/lib/plasmalogin/wallpapers
     run install -m 0644 -o plasmalogin -g plasmalogin \
-        "$AIROOTFS/var/lib/plasmalogin/wallpapers/01.jpg" \
-        /var/lib/plasmalogin/wallpapers/01.jpg
-    run install -m 0644 -o plasmalogin -g plasmalogin \
-        "$AIROOTFS/var/lib/plasmalogin/wallpapers/01-org.jpg" \
-        /var/lib/plasmalogin/wallpapers/01-org.jpg
+        "$AIROOTFS/var/lib/plasmalogin/wallpapers/sunisupos.jpg" \
+        /var/lib/plasmalogin/wallpapers/sunisupos.jpg
     run systemctl daemon-reload
     run systemctl start plm-wallpaper-sync.service
 }
@@ -716,7 +720,7 @@ cleanup_on_exit() {
     restart_plasma_if_needed || true
     cleanup_new_build_dependencies || true
     if [[ $REPO_MODE == temporary ]] && (( REPO_ADDED )); then
-        warn "conversion exited before repository cleanup; removing the temporary MyLastArch repository"
+        warn "conversion exited before repository cleanup; removing the temporary SunisUpOS repository"
         if (( ! DRY_RUN )); then
             sed -i '/^\[mylastarch_repo\]$/,/^$/d' /etc/pacman.conf || true
         fi
@@ -726,6 +730,10 @@ cleanup_on_exit() {
 
 stop_plasma_if_running() {
     local runtime_dir="/run/user/$(id -u "$TARGET_USER")"
+    if (( DRY_RUN && EUID != 0 )); then
+        log "Preview mode leaves the running Plasma session untouched"
+        return 0
+    fi
     if [[ -d $runtime_dir ]] && runuser -u "$TARGET_USER" -- env \
         "XDG_RUNTIME_DIR=$runtime_dir" systemctl --user is-active --quiet \
         plasma-plasmashell.service; then
@@ -809,7 +817,7 @@ configure_vivaldi_preferences() {
         return 0
     fi
     if pgrep -u "$TARGET_USER" -f '(/|^)vivaldi-bin([[:space:]]|$)' >/dev/null 2>&1; then
-        warn "Vivaldi is running; MyLastArch new-tab and search defaults were not applied. Close Vivaldi and run the converter again to apply them safely."
+        warn "Vivaldi is running; SunisUpOS new-tab and search defaults were not applied. Close Vivaldi and run the converter again to apply them safely."
         return 0
     fi
     command -v jq >/dev/null 2>&1 || {
@@ -819,7 +827,7 @@ configure_vivaldi_preferences() {
 
     backup_path "$preferences"
     if (( DRY_RUN )); then
-        printf '  + merge MyLastArch new-tab and DuckDuckGo defaults into %s\n' "$preferences"
+        printf '  + merge SunisUpOS new-tab and DuckDuckGo defaults into %s\n' "$preferences"
         return 0
     fi
 
@@ -832,7 +840,7 @@ configure_vivaldi_preferences() {
     fi
     install -m 0600 -o "$TARGET_USER" -g "$(id -gn "$TARGET_USER")" "$temporary" "$preferences"
     rm -f -- "$temporary"
-    log "Applied the MyLastArch Vivaldi new-tab and DuckDuckGo defaults"
+    log "Applied the SunisUpOS Vivaldi new-tab and DuckDuckGo defaults"
 }
 
 configure_grub() {
@@ -841,10 +849,10 @@ configure_grub() {
         warn "GRUB is not the active boot loader; GRUB customization was skipped"
         return 0
     fi
-    log "Applying MyLastArch GRUB behavior and update hooks"
+    log "Applying SunisUpOS GRUB behavior and update hooks"
     backup_path /etc/default/grub
     if (( DRY_RUN )); then
-        printf '  + merge MyLastArch settings into /etc/default/grub\n'
+        printf '  + merge SunisUpOS settings into /etc/default/grub\n'
     else
         local key value
         while IFS='=' read -r key value; do
@@ -853,19 +861,21 @@ configure_grub() {
             printf '%s=%s\n' "$key" "$value" >> /etc/default/grub
         done < "$AIROOTFS/etc/default/grub"
     fi
+    copy_system_file usr/local/sbin/sunisupos-grub-kernel-titles 755
+    copy_system_file usr/local/sbin/sunisupos-refresh-grub 755
     copy_system_file usr/local/sbin/mylastarch-grub-kernel-titles 755
     copy_system_file usr/local/sbin/mylastarch-refresh-grub 755
-    copy_system_file etc/pacman.d/hooks/95-mylastarch-grub-kernel-titles.hook
-    copy_system_file etc/pacman.d/hooks/97-mylastarch-refresh-grub.hook
-    run /usr/local/sbin/mylastarch-grub-kernel-titles
+    copy_system_file etc/pacman.d/hooks/95-sunisupos-grub-kernel-titles.hook
+    copy_system_file etc/pacman.d/hooks/97-sunisupos-refresh-grub.hook
+    run /usr/local/sbin/sunisupos-grub-kernel-titles
     run grub-mkconfig -o /boot/grub/grub.cfg
 }
 
 trap cleanup_on_exit EXIT
 
 phase "Repository setup" \
-    "Trusting the MyLastArch signing key when needed" \
-    "Enabling and synchronizing the MyLastArch repository"
+    "Trusting the SunisUpOS signing key when needed" \
+    "Enabling and synchronizing the SunisUpOS repository"
 configure_repo
 
 phase "KDE and desktop foundation" \
@@ -874,7 +884,7 @@ install_available_packages "$SCRIPT_DIR/packages-core.txt" core
 configure_mdns_resolution
 if (( INSTALL_APPS )); then
     phase "Application collection" \
-        "Installing the optional applications shipped by MyLastArch"
+        "Installing the optional applications shipped by SunisUpOS"
     install_available_packages "$SCRIPT_DIR/packages-apps.txt" optional
     phase "Optional community applications" \
         "Installing repository packages first" \
@@ -883,20 +893,23 @@ if (( INSTALL_APPS )); then
     cleanup_new_build_dependencies
 fi
 
-phase "MyLastArch system assets" \
+phase "SunisUpOS system assets" \
     "Installing branding, wallpaper, Dolphin actions, hooks, and services"
-copy_system_file etc/mylastarch-release
-copy_system_file usr/share/wallpapers/MyLastArch/metadata.desktop
-copy_system_file usr/share/wallpapers/MyLastArch/contents/config
-copy_system_file usr/share/wallpapers/MyLastArch/contents/images/mylastarch.png
+copy_system_file etc/sunisupos-release
+copy_system_file usr/share/wallpapers/SunisUpOS/metadata.desktop
+copy_system_file usr/share/wallpapers/SunisUpOS/contents/config
+copy_system_file usr/share/wallpapers/SunisUpOS/contents/images/sunisupos.png
+copy_system_file usr/share/wallpapers/SunisUpOS/contents/images/sunisupos.svg
 copy_system_file usr/share/backgrounds/mylastarch/xscreensaver-images/clouds.jpg
+copy_system_file usr/local/bin/sunisupos-dolphin-action 755
 copy_system_file usr/local/bin/mylastarch-dolphin-action 755
 copy_system_file usr/share/kio/servicemenus/mylastarch-actions.desktop 755
 copy_system_file usr/share/kio/servicemenus/mylastarch-convert-image.desktop 755
 copy_system_file usr/share/kio/servicemenus/mylastarch-hidden-files.desktop 755
+copy_system_file usr/local/sbin/sunisupos-arch-update-safety 755
 copy_system_file usr/local/sbin/mylastarch-arch-update-safety 755
-copy_system_file etc/systemd/system/mylastarch-arch-update-safety.service
-copy_system_file etc/pacman.d/hooks/96-mylastarch-arch-update-safety.hook
+copy_system_file etc/systemd/system/sunisupos-arch-update-safety.service
+copy_system_file etc/pacman.d/hooks/96-sunisupos-arch-update-safety.hook
 
 phase "Desktop configuration for $TARGET_USER" \
     "Backing up the current desktop configuration" \
@@ -915,23 +928,23 @@ configure_vivaldi_preferences
 restart_plasma_if_needed
 
 phase "System services and display manager" \
-    "Enabling Bluetooth, printing, discovery, and MyLastArch safeguards" \
+    "Enabling Bluetooth, printing, discovery, and SunisUpOS safeguards" \
     "Preserving the display manager by default or migrating SDDM when requested" \
-    "Applying the MyLastArch login background when Plasma Login Manager is active"
+    "Applying the SunisUpOS login background when Plasma Login Manager is active"
 enable_if_available bluetooth.service
 enable_if_available cups.service
 enable_if_available avahi-daemon.service
-enable_if_available mylastarch-arch-update-safety.service
+enable_if_available sunisupos-arch-update-safety.service
 enable_display_manager
 configure_plasma_login_manager
 
 phase "Boot loader configuration" \
     "Preserving the existing bootloader by default" \
-    "Applying MyLastArch GRUB behavior only with --configure-grub"
+    "Applying SunisUpOS GRUB behavior only with --configure-grub"
 configure_grub
 
 phase "Package source cleanup" \
-    "Removing a temporarily enabled MyLastArch repository when requested" \
+    "Removing a temporarily enabled SunisUpOS repository when requested" \
     "Leaving installed package signatures and the trusted signing key intact"
 remove_temporary_repo
 
@@ -939,6 +952,9 @@ phase "Finalizing the conversion" \
     "Writing the completion marker" \
     "Showing the reboot and validation instructions"
 if (( ! DRY_RUN )); then
+    if [[ ! -e /etc/mylastarch-release ]]; then
+        printf 'LegacyIdentity=MYLASTARCH\nPreservedFor=SunisUpOS migration detection\n' > /etc/mylastarch-release
+    fi
     printf 'ConvertedBy=mylastarch-converter\nConvertedAt=%s\n' "$(date --iso-8601=seconds)" > /etc/mylastarch-conversion
 fi
 
@@ -950,7 +966,7 @@ if command -v strawberry >/dev/null 2>&1; then
 fi
 NOTICE=$YELLOW
 printf '\n%b%s%b\n' "$NOTICE" '====================================================================' "$RESET"
-printf '%b  IMPORTANT: REBOOT TO FINISH APPLYING THE MYLASTARCH CHANGES%b\n' "$NOTICE" "$RESET"
+printf '%b  IMPORTANT: REBOOT TO FINISH APPLYING THE SUNISUPOS CHANGES%b\n' "$NOTICE" "$RESET"
 printf '%b%s%b\n' "$NOTICE" '====================================================================' "$RESET"
 printf 'A reboot is recommended so services, Plasma, Cairo-Dock, and system\n'
 printf 'settings all start cleanly. Logging out and back in is sufficient for\n'

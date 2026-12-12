@@ -1,4 +1,4 @@
-# KDE and MyLastArch desktop foundation (Arch repository package names)
+# KDE and SunisUpOS desktop foundation (Arch repository package names)
 plasma-meta
 konsole
 dolphin

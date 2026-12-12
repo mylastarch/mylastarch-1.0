@@ -1,4 +1,4 @@
-# Optional applications shipped by the full MyLastArch image.
+# Optional applications shipped by the full SunisUpOS image.
 alacritty
 libreoffice-fresh
 thunderbird
