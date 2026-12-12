@@ -22,7 +22,7 @@ echo
 
 	#mylastarchVersion='26.05.31'
 
-	isoLabel="mylastarch-2026.11.01-x86_64.iso"
+	isoLabel="sunisupos-development-x86_64.iso"
 
 	# setting of the general parameters
 	scriptDir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
@@ -156,11 +156,11 @@ echo
 
 		echo "Changing all references"
 		echo
-		sed -i 's/^iso_name=.*/iso_name="mylastarch"/' "$buildFolder/archiso/profiledef.sh"
-		sed -i 's/^iso_label=.*/iso_label="MLA_20261101"/' "$buildFolder/archiso/profiledef.sh"
-		sed -i 's/^iso_version=.*/iso_version="2026.11.01"/' "$buildFolder/archiso/profiledef.sh"
-		sed -i 's/^ISO_CODENAME=.*/ISO_CODENAME=mylastarch-2026.11.01/' "$buildFolder/archiso/airootfs/etc/dev-rel"
-		printf '%s\n' 'mylastarch' > "$buildFolder/archiso/airootfs/etc/hostname"
+		sed -i 's/^iso_name=.*/iso_name="sunisupos"/' "$buildFolder/archiso/profiledef.sh"
+		sed -i 's/^iso_label=.*/iso_label="SUNISUP_DEV"/' "$buildFolder/archiso/profiledef.sh"
+		sed -i 's/^iso_version=.*/iso_version="development"/' "$buildFolder/archiso/profiledef.sh"
+		sed -i 's/^ISO_CODENAME=.*/ISO_CODENAME=sunisupos-development/' "$buildFolder/archiso/airootfs/etc/dev-rel"
+		printf '%s\n' 'sunisupos' > "$buildFolder/archiso/airootfs/etc/hostname"
 		sed -i "s/^Session=.*/Session=$dmDesktop/" "$buildFolder/archiso/airootfs/etc/sddm.conf"
 
 	echo "Adding time to /etc/dev-rel"

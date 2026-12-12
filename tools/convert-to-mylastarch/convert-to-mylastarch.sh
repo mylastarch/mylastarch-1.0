@@ -496,6 +496,9 @@ copy_system_file() {
     local mode=${2:-644}
     local source="$AIROOTFS/$relative"
     local destination="/$relative"
+    if [[ ! -f $source ]]; then
+        source="$SCRIPT_DIR/assets/$relative"
+    fi
     [[ -f $source ]] || die "payload is missing $relative"
     backup_path "$destination"
     run install -D -m "$mode" "$source" "$destination"

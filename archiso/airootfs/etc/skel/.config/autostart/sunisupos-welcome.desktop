@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=SunisUpOS Welcome
+Comment=Open the SunisUpOS getting-started guide once
+Exec=/usr/local/bin/sunisupos-welcome --autostart
+Icon=sunisupos
+Terminal=false
+OnlyShowIn=KDE;
+X-KDE-autostart-after=panel

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 3840 2160">
+  <title>SunisUpOS dawn wallpaper</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111a2e"/>
+      <stop offset="0.55" stop-color="#17233b"/>
+      <stop offset="1" stop-color="#243552"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="70%" r="45%">
+      <stop offset="0" stop-color="#fdb44b" stop-opacity=".28"/>
+      <stop offset=".5" stop-color="#f47c48" stop-opacity=".10"/>
+      <stop offset="1" stop-color="#17233b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="horizon" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e85d5d" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#f47c48" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#e85d5d" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="22" stdDeviation="28" flood-color="#000" flood-opacity=".35"/>
+    </filter>
+  </defs>
+
+  <rect width="3840" height="2160" fill="url(#sky)"/>
+  <rect width="3840" height="2160" fill="url(#glow)"/>
+  <path d="M0 1710 Q960 1570 1920 1710 T3840 1710 V2160 H0Z" fill="#111a2e" opacity=".58"/>
+  <path d="M0 1795 Q960 1665 1920 1795 T3840 1795 V2160 H0Z" fill="#0c1425" opacity=".76"/>
+  <rect x="670" y="1690" width="2500" height="8" rx="4" fill="url(#horizon)"/>
+
+  <g transform="translate(1664 560)" filter="url(#shadow)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M118 82v204c0 102 55 154 138 154s138-52 138-154V82" stroke="#f7f4ec" stroke-width="48"/>
+    <path d="M177 286a79 79 0 0 1 158 0" fill="#fdb44b" stroke="none"/>
+    <path d="M164 287h184" stroke="#f7f4ec" stroke-width="22"/>
+    <path d="M256 153v-38M204 178l-27-27M308 178l27-27" stroke="#f47c48" stroke-width="20"/>
+    <path d="M190 326h132" stroke="#e85d5d" stroke-width="18"/>
+  </g>
+
+  <g font-family="Noto Sans, DejaVu Sans, sans-serif" text-anchor="middle">
+    <text x="1920" y="1185" font-size="204" font-weight="700" letter-spacing="-8" fill="#f7f4ec">Sunis<tspan fill="#f47c48">Up</tspan>OS</text>
+    <text x="1920" y="1285" font-size="42" font-weight="500" letter-spacing="16" fill="#f7f4ec" opacity=".72">RISE · CREATE · EXPLORE</text>
+  </g>
+</svg>

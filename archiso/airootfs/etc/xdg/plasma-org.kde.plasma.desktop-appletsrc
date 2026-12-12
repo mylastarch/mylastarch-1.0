@@ -233,7 +233,7 @@ DialogHeight=630
 DialogWidth=810
 
 [Containments][211][Wallpaper][org.kde.image][General]
-Image=file:///usr/share/wallpapers/MyLastArch/contents/images/mylastarch.png
+Image=file:///usr/share/wallpapers/SunisUpOS/contents/images/sunisupos.png
 SlidePaths=/usr/share/wallpapers/
 
 [Containments184Appletsts][209][Configuration][General]

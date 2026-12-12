@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
 Version=1.0
-Name=Install MY LAST ARCH
+Name=Install SunisUpOS
 GenericName=System Installer
 Keywords=calamares;system;installer;
 TryExec=/usr/local/bin/calamares_polkit

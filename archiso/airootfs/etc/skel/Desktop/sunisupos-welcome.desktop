@@ -1,11 +1,11 @@
 [Desktop Entry]
 Type=Application
 Version=1.0
-Name=Welcome to MyLastArch
+Name=Welcome to SunisUpOS
 GenericName=Getting Started Guide
 Comment=Installation, hardware, updates, and support information
-Exec=/usr/local/bin/mylastarch-welcome
-Icon=help-about
+Exec=/usr/local/bin/sunisupos-welcome
+Icon=sunisupos
 Terminal=false
 StartupNotify=true
 Categories=System;Documentation;

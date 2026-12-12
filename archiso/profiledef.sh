@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # shellcheck disable=SC2034
 
-iso_name="mylastarch"
-iso_label="MLA_20261101"
-iso_publisher="MY LAST ARCH Linux <https://www.dccwebsite.com/mylastarch.html>"
-iso_application="MY LAST ARCH Linux Live/Rescue DVD"
-iso_version="2026.11.01"
+iso_name="sunisupos"
+iso_label="SUNISUP_DEV"
+iso_publisher="SunisUpOS <https://www.dccwebsite.com/sunisupos>"
+iso_application="SunisUpOS Live/Rescue DVD"
+iso_version="development"
 install_dir="arch"
 buildmodes=('iso')
 bootmodes=('bios.syslinux'
@@ -35,6 +35,7 @@ file_permissions=(
   ["/usr/local/bin/set-wallpaper.sh"]="0:0:755"
   ["/usr/local/bin/set-timezone.sh"]="0:0:755"
   ["/usr/local/bin/mylastarch-welcome"]="0:0:755"
+  ["/usr/local/bin/sunisupos-welcome"]="0:0:755"
   ["/etc/NetworkManager/dispatcher.d/90-set-timezone"]="0:0:755"
   ["/usr/local/bin/mylastarch-dolphin-action"]="0:0:755"
   ["/usr/share/kio/servicemenus/mylastarch-actions.desktop"]="0:0:755"
@@ -42,7 +43,7 @@ file_permissions=(
   ["/usr/share/kio/servicemenus/mylastarch-hidden-files.desktop"]="0:0:755"
   ["/etc/skel/calamares.desktop"]="0:0:755"
   ["/etc/skel/Desktop/calamares.desktop"]="0:0:755"
-  ["/etc/skel/Desktop/mylastarch-welcome.desktop"]="0:0:755"
+  ["/etc/skel/Desktop/sunisupos-welcome.desktop"]="0:0:755"
   ["/var/lib/iwd"]="0:0:700"
   ["/opt/vivaldi/initial_preferences"]="0:0:644"
 )
