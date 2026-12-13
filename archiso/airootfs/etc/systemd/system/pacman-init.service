@@ -10,7 +10,6 @@ Type=oneshot
 RemainAfterExit=yes
 ExecStart=/usr/bin/pacman-key --init
 ExecStart=/usr/bin/pacman-key --populate
-ExecStart=/usr/bin/pacman-key --populate mylastarch
 ExecStart=-/usr/bin/pacman-key --lsign-key C8B25E49B0428123
 ExecStart=-/usr/bin/pacman-key --lsign-key 8AAE0E318E1D0CC67E0701D61586944F88E28C65
 

@@ -25,7 +25,7 @@ The helper verifies that the bundled public-key file contains both expected
 fingerprints before importing and locally signing them. Never approve a key
 whose complete fingerprint differs from the value above.
 
-After the key is trusted, update normally. The updated `mylastarch-keyring`
+After the key is trusted, update normally. The `sunisupos-keyring` package
 package retains both public keys and performs the same trust setup during
 installation and upgrades.
 
@@ -34,7 +34,7 @@ installation and upgrades.
 1. Publish the transition public-key file and this fingerprint through the
    existing trusted website and GitHub repository.
 2. Give existing installations time to import the new key.
-3. Build `mylastarch-keyring` with both public keys and sign it with the new
+3. Build `sunisupos-keyring` with both public keys and sign it with the new
    SunisUpOS key.
 4. Add the updated keyring package to the repository and regenerate its
    database.

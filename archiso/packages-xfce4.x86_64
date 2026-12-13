@@ -134,6 +134,7 @@ zsh
 #mylastarch-grub-poly-light
 sunisupos-grub-theme
 sunisupos-plymouth-theme
+sunisupos-keyring
 bash-completion
 sddm
 #sddm-elegant-theme-git
