@@ -165,7 +165,7 @@ kio-admin
 #mylastarch-keyring
 chaotic-keyring
 fwupd
-mylastarch-hwtool
+sunisupos-hwtool
 mesa
 vulkan-intel
 intel-media-driver
@@ -187,7 +187,7 @@ spice-vdagent
 
 #calamares
 calamares
-mylastarch-calamares-config
+sunisupos-calamares-config
 #mylastarch-calamares-qml-config
 #mylastarch-system-installation
 #mylastarch-mirrorlist
