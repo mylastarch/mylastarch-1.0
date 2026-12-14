@@ -245,4 +245,4 @@ useCustomButtonImage=true
 
 [ScreenMapping]
 itemsOnDisabledScreens=
-screenMapping=desktop:/calamares.desktop,0,674fb4df-d779-4fb7-a3bd-e63a58438e57,desktop:/import-mylastarch-key.sh,0,674fb4df-d779-4fb7-a3bd-e63a58438e57,desktop:/import-mylastarch-key.sh,0,d1abc327-38b6-4040-be5f-04dbbef7a2cb,desktop:/calamares.desktop,0,4ccc3168-4aea-4943-98ba-15b57b0a9899,desktop:/import-mylastarch-key.sh,0,4ccc3168-4aea-4943-98ba-15b57b0a9899,desktop:/session.log,0,366b8ebb-62d5-492d-8ebf-8814fe56e72d,desktop:/calamares.desktop,0,d1abc327-38b6-4040-be5f-04dbbef7a2cb
+screenMapping=desktop:/calamares.desktop,0,674fb4df-d779-4fb7-a3bd-e63a58438e57,desktop:/calamares.desktop,0,4ccc3168-4aea-4943-98ba-15b57b0a9899,desktop:/session.log,0,366b8ebb-62d5-492d-8ebf-8814fe56e72d,desktop:/calamares.desktop,0,d1abc327-38b6-4040-be5f-04dbbef7a2cb

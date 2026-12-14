@@ -26,7 +26,7 @@ dpmsOff:	4:00:00
 grabDesktopImages:  False
 grabVideoFrames:    False
 chooseRandomImages: True
-imageDirectory:	/usr/share/backgrounds/mylastarch/xscreensaver-images/
+imageDirectory:	/usr/share/backgrounds/sunisupos/xscreensaver-images/
 
 mode:		random
 selected:	-1
