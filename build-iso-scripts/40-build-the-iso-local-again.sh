@@ -102,9 +102,11 @@ packageUrl="https://github.com/mylastarch/mylastarch_repo/raw/main/x86_64/$packa
 else
 
 	"$repoDir/trust-sunisupos-key.sh"
-	wget "$packageUrl" -O "/tmp/$packageFile"
-	wget "$packageUrl.sig" -O "/tmp/$packageFile.sig"
-	sudo pacman -U --noconfirm --needed "/tmp/$packageFile"
+	wget --no-hsts "$packageUrl" -O "/tmp/$packageFile"
+	wget --no-hsts "$packageUrl.sig" -O "/tmp/$packageFile.sig"
+	# ALPM question bit 4 permits the declared conflict replacement atomically.
+	# This replaces an installed mylastarch-keyring without a default-No prompt.
+	sudo pacman -U --noconfirm --ask=4 --needed "/tmp/$packageFile"
 
 fi
 
