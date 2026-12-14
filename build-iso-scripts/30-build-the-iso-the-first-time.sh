@@ -87,11 +87,12 @@ echo
 #----------------------------------------------------------------------
 
 package="sunisupos-keyring"
-packageFile="sunisupos-keyring-20261213-1-any.pkg.tar.zst"
+packageVersion="20261213-2"
+packageFile="sunisupos-keyring-20261213-2-any.pkg.tar.zst"
 packageUrl="https://github.com/mylastarch/mylastarch_repo/raw/main/x86_64/$packageFile"
 
 #checking if application is already installed or else install
-	if pacman -Qi "$package" &> /dev/null; then
+	if pacman -Q "$package" 2>/dev/null | grep -qxF "$package $packageVersion"; then
 	
 	echo "################################################################## "
 	echo "SunisUpOS keyring is already installed"
@@ -109,7 +110,7 @@ else
 fi
 
 # Just cheking if installtion was successful
-if pacman -Qi "$package" &> /dev/null; then
+if pacman -Q "$package" 2>/dev/null | grep -qxF "$package $packageVersion"; then
 
 	echo "################################################################## "
 	echo "############  "$package" has been installed"
@@ -117,6 +118,16 @@ if pacman -Qi "$package" &> /dev/null; then
 fi
 
 #----------------------------------------------------------------------
+
+cleanup_build_mounts() {
+	local mount_target
+
+	while IFS= read -r mount_target; do
+		[[ $mount_target == "$buildFolder" || $mount_target == "$buildFolder/"* ]] || continue
+		echo "Unmounting stale build mount: $mount_target"
+		sudo umount -- "$mount_target" || sudo umount --lazy -- "$mount_target"
+	done < <(findmnt -rn -o TARGET | sort -r)
+}
 
 
 echo
@@ -131,6 +142,7 @@ echo
 
 	echo "Deleting the build folder if one exists - takes some time"
 		if [ -d "$buildFolder" ]; then
+			cleanup_build_mounts
 			sudo rm -rf -- "$buildFolder"
 		fi
 	echo
@@ -237,6 +249,7 @@ echo
 
 	echo "Deleting the build folder if one exists - takes some time"
 		if [ -d "$buildFolder" ]; then
+			cleanup_build_mounts
 			sudo rm -rf -- "$buildFolder"
 		fi
 
