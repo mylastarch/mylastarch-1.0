@@ -53,6 +53,11 @@ Both scripts use `~/sunisupos-build` for temporary build data and write the
 ISO, checksums, and package list to `~/sunisupos-Out`. Development output is
 named `sunisupos-development-x86_64.iso`.
 
+The supported KDE Plasma package profile is `archiso/packages.x86_64`. Older
+alternate-desktop lists are preserved under
+`archiso/legacy-package-profiles/` for historical reference; the build scripts
+do not use or support them.
+
 ## Before publishing
 
 Test installation and boot behavior in both BIOS and UEFI modes. Verify the
