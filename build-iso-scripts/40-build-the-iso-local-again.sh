@@ -88,19 +88,23 @@ echo
 
 #----------------------------------------------------------------------
 
-package="mylastarch-keyring"
+package="sunisupos-keyring"
+packageFile="sunisupos-keyring-20261213-1-any.pkg.tar.zst"
+packageUrl="https://github.com/mylastarch/mylastarch_repo/raw/main/x86_64/$packageFile"
 
 #checking if application is already installed or else install
 	if pacman -Qi "$package" &> /dev/null; then
 	
 	echo "################################################################## "
-	echo "mylastarch keyring is already installed"	
+	echo "SunisUpOS keyring is already installed"
 	echo "################################################################## "
 
 else
 
-	wget https://github.com/mylastarch/mylastarch_repo/raw/main/x86_64/mylastarch-keyring-1-7-x86_64.pkg.tar.zst -O /tmp/mylastarch-keyring-1-7-x86_64.pkg.tar.zst
-	sudo pacman -U --noconfirm --needed /tmp/mylastarch-keyring-1-7-x86_64.pkg.tar.zst
+	"$repoDir/trust-sunisupos-key.sh"
+	wget "$packageUrl" -O "/tmp/$packageFile"
+	wget "$packageUrl.sig" -O "/tmp/$packageFile.sig"
+	sudo pacman -U --noconfirm --needed "/tmp/$packageFile"
 
 fi
 
