@@ -918,11 +918,11 @@ phase "Desktop configuration for $TARGET_USER" \
 stop_plasma_if_running
 backup_path "$TARGET_HOME/.config"
 backup_path "$TARGET_HOME/.xscreensaver"
-run rsync -a --exclude='calamares.desktop' --exclude='Desktop/' --exclude='import-mylastarch-key.sh' --exclude='dolphinrc' --exclude='.config/vivaldi/' --chown="$TARGET_USER:$(id -gn "$TARGET_USER")" "$AIROOTFS/etc/skel/" "$TARGET_HOME/"
+run rsync -a --exclude='calamares.desktop' --exclude='Desktop/' --exclude='import-mylastarch-key.sh' --exclude='dolphinrc' --exclude='.config/vivaldi/' --exclude='.local/share/strawberry/strawberry/strawberry.db' --chown="$TARGET_USER:$(id -gn "$TARGET_USER")" "$AIROOTFS/etc/skel/" "$TARGET_HOME/"
 disable_competing_plank
 disable_missing_arch_update_autostart
 backup_path /etc/skel
-run rsync -a --exclude='calamares.desktop' --exclude='Desktop/' --exclude='import-mylastarch-key.sh' --exclude='dolphinrc' --exclude='.config/vivaldi/' "$AIROOTFS/etc/skel/" /etc/skel/
+run rsync -a --exclude='calamares.desktop' --exclude='Desktop/' --exclude='import-mylastarch-key.sh' --exclude='dolphinrc' --exclude='.config/vivaldi/' --exclude='.local/share/strawberry/strawberry/strawberry.db' "$AIROOTFS/etc/skel/" /etc/skel/
 configure_dolphin_status_bar
 configure_vivaldi_preferences
 restart_plasma_if_needed

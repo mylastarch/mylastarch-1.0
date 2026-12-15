@@ -173,12 +173,13 @@ entry so `.local` NAS names advertised in Dolphin can resolve normally.
 Warnings pause for a keypress during interactive terminal runs so they can be
 read before installation continues. Redirected and unattended runs never pause.
 
-The Strawberry configuration is included, but its generated catalog database
-is not. Strawberry creates a fresh database on first launch, avoiding stale
-catalog entries that can prevent tracks from playing. The converter pauses at
-a first-use reminder: open Strawberry, select **Subsonic** at the bottom of the
-left sidebar, and refresh the catalog before playing music. An existing user's
-Strawberry database is not deleted or overwritten by the converter.
+The ISO profile contains a sanitized starter Strawberry catalog and an
+alphabetically sorted Subsonic playlist. The converter deliberately excludes
+that database so it never replaces an existing user's music catalog. It still
+pauses at a first-use reminder: open Strawberry, select **Subsonic** at the
+bottom of the left sidebar, and refresh the catalog before playing music. An
+existing user's Strawberry database is not deleted or overwritten by the
+converter.
 Before package installation, the converter records existing orphan packages.
 After the AUR phase it removes only newly orphaned dependencies, cleaning up
 temporary compilers, documentation generators, and other build-only tools
