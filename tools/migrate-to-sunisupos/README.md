@@ -12,6 +12,10 @@ system previously configured by the MYLASTARCH converter.
   `/var/backups/sunisupos-migration/`.
 - `/etc/mylastarch-release` and `/etc/mylastarch-conversion` remain available
   as compatibility markers.
+- The command is safe to rerun after migration-package updates. It recognizes
+  an existing SunisUpOS identity, retains the previously selected identity
+  mode, and applies newly added targeted migrations without replacing the
+  complete Plasma layout.
 
 Always preview first:
 
@@ -26,3 +30,31 @@ For a converted Arch system, the choices can be selected non-interactively:
 sudo sunisupos-migrate --desktop-only
 sudo sunisupos-migrate --full-identity
 ```
+
+## Updating a previously migrated computer
+
+When the SunisUpOS repository is enabled:
+
+```bash
+sudo pacman -Syu sunisupos-migration sunisupos-plymouth-theme
+sudo sunisupos-migrate
+```
+
+Rerunning the migration applies newly added desktop corrections. The current
+refresh sets the SunisUpOS logo on existing Plasma Application Menu applets,
+installs the XScreenSaver Settings launcher, and removes only the known broken
+per-user launcher that calls `xscreensaver-settings`. Sign out and back in to
+force Plasma's application cache and panel to reload.
+
+If `[mylastarch_repo]` was intentionally removed or disabled after the first
+migration, temporarily enable it in `/etc/pacman.conf` with:
+
+```ini
+[mylastarch_repo]
+SigLevel = Required DatabaseOptional
+Server = https://mylastarch.github.io/$repo/$arch
+```
+
+Run the two commands above, then remove or comment that section again if the
+repository should remain disabled. Keeping it enabled is recommended for
+future SunisUpOS migration, theme, hardware-tool, and keyring updates.

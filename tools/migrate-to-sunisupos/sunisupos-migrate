@@ -6,6 +6,7 @@ TARGET_ROOT=${SUNISUPOS_MIGRATION_ROOT:-/}
 MODE=auto
 DRY_RUN=0
 TARGET_USER=""
+ALREADY_MIGRATED=0
 
 usage() {
     cat <<'EOF'
@@ -55,13 +56,16 @@ done
 os_release=$(root_path /etc/os-release)
 legacy_release=$(root_path /etc/mylastarch-release)
 legacy_conversion=$(root_path /etc/mylastarch-conversion)
+migration_record=$(root_path /etc/sunisupos-migration)
 [[ -r $os_release ]] || die 'cannot read /etc/os-release'
 
 source_id=$(sed -n 's/^ID=//p' "$os_release" | head -n1 | tr -d '"')
 case $source_id in
     sunisupos)
-        printf 'This computer already identifies as SunisUpOS.\n'
-        exit 0
+        ALREADY_MIGRATED=1
+        source_kind=$(sed -n 's/^SourceKind=//p' "$migration_record" 2>/dev/null | head -n1)
+        prior_mode=$(sed -n 's/^Mode=//p' "$migration_record" 2>/dev/null | head -n1)
+        case $source_kind in full|converted) ;; *) source_kind=full ;; esac
         ;;
     mylastarch) source_kind=full ;;
     arch|archlinux)
@@ -76,7 +80,9 @@ case $source_id in
 esac
 
 if [[ $MODE == auto ]]; then
-    if [[ $source_kind == full ]]; then
+    if (( ALREADY_MIGRATED )); then
+        case ${prior_mode:-full} in desktop|full) MODE=${prior_mode:-full} ;; *) MODE=full ;; esac
+    elif [[ $source_kind == full ]]; then
         MODE=full
     elif [[ -t 0 ]]; then
         printf '\nConverted Arch KDE system detected.\n'
@@ -129,15 +135,69 @@ update_ini_value_if_legacy() {
     fi
 }
 
+configure_application_menu_logo() {
+    local file=$1 uid=$2 gid=$3 containment applet found=0
+    [[ -f $file ]] || return 0
+    while read -r containment applet; do
+        [[ -n $containment && -n $applet ]] || continue
+        if (( ! found )); then
+            backup "${file#${TARGET_ROOT%/}}"
+            found=1
+        fi
+        if (( DRY_RUN )); then
+            printf '  + set the SunisUpOS logo on Application Menu applet %s in %s\n' \
+                "$applet" "$file"
+        else
+            kwriteconfig6 --file "$file" \
+                --group Containments --group "$containment" \
+                --group Applets --group "$applet" \
+                --group Configuration --group General \
+                --key customButtonImage \
+                /usr/share/icons/hicolor/scalable/apps/sunisupos.svg
+            kwriteconfig6 --file "$file" \
+                --group Containments --group "$containment" \
+                --group Applets --group "$applet" \
+                --group Configuration --group General \
+                --key useCustomButtonImage true
+        fi
+    done < <(
+        awk '
+            /^\[Containments\]\[[0-9]+\]\[Applets\]\[[0-9]+\]$/ { section=$0; next }
+            /^plugin=org\.kde\.plasma\.kicker$/ { print section }
+        ' "$file" | sed -n \
+            's/^\[Containments\]\[\([0-9][0-9]*\)\]\[Applets\]\[\([0-9][0-9]*\)\]$/\1 \2/p'
+    )
+    if (( found && ! DRY_RUN )); then
+        chown "$uid:$gid" "$file"
+    fi
+}
+
+remove_broken_xscreensaver_override() {
+    local file=$1
+    [[ -f $file ]] || return 0
+    grep -qx 'Exec=xscreensaver-settings' "$file" || return 0
+    backup "${file#${TARGET_ROOT%/}}"
+    run rm -f -- "$file"
+}
+
 discover_users() {
     if [[ -n $TARGET_USER ]]; then
-        getent passwd "$TARGET_USER" | awk -F: '$3 >= 1000 && $3 <= 60000 {print $1":"$3":"$4":"$6}'
+        if [[ $TARGET_ROOT == / ]]; then
+            getent passwd "$TARGET_USER" | \
+                awk -F: '$3 >= 1000 && $3 <= 60000 {print $1 ":" $3 ":" $4 ":" $6}'
+        else
+            awk -F: -v name="$TARGET_USER" -v root="${TARGET_ROOT%/}" \
+                '$1 == name && $3 >= 1000 && $3 <= 60000 {print $1 ":" $3 ":" $4 ":" root $6}' \
+                "$(root_path /etc/passwd)"
+        fi
         return
     fi
     if [[ $TARGET_ROOT == / ]]; then
         getent passwd | awk -F: '$3 >= 1000 && $3 <= 60000 && $6 ~ /^\// {print $1":"$3":"$4":"$6}'
     else
-        awk -F: -v root="${TARGET_ROOT%/}" '$3 >= 1000 && $3 <= 60000 && $6 ~ /^\// {print $1":"$3":"$4":"root $6}' "$(root_path /etc/passwd)"
+        awk -F: -v root="${TARGET_ROOT%/}" \
+            '$3 >= 1000 && $3 <= 60000 && $6 ~ /^\// {print $1 ":" $3 ":" $4 ":" root $6}' \
+            "$(root_path /etc/passwd)"
     fi
 }
 
@@ -152,6 +212,7 @@ for relative in \
     usr/share/wallpapers/SunisUpOS/contents/images/sunisupos.png \
     usr/share/wallpapers/SunisUpOS/contents/images/sunisupos.svg \
     usr/share/icons/hicolor/scalable/apps/sunisupos.svg \
+    usr/share/applications/sunisupos-xscreensaver-settings.desktop \
     usr/share/doc/sunisupos/welcome.html; do
     install_payload "$relative"
 done
@@ -188,11 +249,14 @@ for relative in \
     install_payload "$relative"
 done
 for relative in \
-    usr/share/kio/servicemenus/mylastarch-actions.desktop \
-    usr/share/kio/servicemenus/mylastarch-convert-image.desktop \
-    usr/share/kio/servicemenus/mylastarch-hidden-files.desktop; do
+    usr/share/kio/servicemenus/sunisupos-actions.desktop \
+    usr/share/kio/servicemenus/sunisupos-convert-image.desktop \
+    usr/share/kio/servicemenus/sunisupos-hidden-files.desktop; do
     install_payload "$relative" 0755
 done
+remove_legacy_file /usr/share/kio/servicemenus/mylastarch-actions.desktop
+remove_legacy_file /usr/share/kio/servicemenus/mylastarch-convert-image.desktop
+remove_legacy_file /usr/share/kio/servicemenus/mylastarch-hidden-files.desktop
 remove_legacy_file /etc/pacman.d/hooks/95-mylastarch-grub-kernel-titles.hook
 remove_legacy_file /etc/pacman.d/hooks/96-mylastarch-arch-update-safety.hook
 remove_legacy_file /etc/pacman.d/hooks/97-mylastarch-refresh-grub.hook
@@ -228,6 +292,9 @@ while IFS=: read -r user uid gid home; do
             chown "$uid:$gid" "$plasma_config"
         fi
     fi
+    configure_application_menu_logo "$plasma_config" "$uid" "$gid"
+    remove_broken_xscreensaver_override \
+        "$home/.local/share/applications/sunisupos-xscreensaver-settings.desktop"
 done < <(discover_users)
 
 log 'Updating defaults for users created later'
@@ -237,6 +304,10 @@ run cp -a -- "$PAYLOAD_ROOT/etc/skel/.local/share/plasma/look-and-feel/sunisupos
 install_payload etc/skel/.config/ksplashrc
 install_payload etc/skel/.config/kscreenlockerrc
 install_payload etc/skel/.config/autostart/sunisupos-welcome.desktop
+configure_application_menu_logo \
+    "$skel/.config/plasma-org.kde.plasma.desktop-appletsrc" 0 0
+remove_broken_xscreensaver_override \
+    "$skel/.local/share/applications/sunisupos-xscreensaver-settings.desktop"
 
 if [[ $TARGET_ROOT == / ]]; then
     display_manager=$(readlink -f /etc/systemd/system/display-manager.service 2>/dev/null || true)
@@ -261,18 +332,23 @@ if [[ $TARGET_ROOT == / ]]; then
 fi
 
 log 'Writing the migration record'
-marker=$(root_path /etc/sunisupos-migration)
+marker=$migration_record
 backup /etc/sunisupos-migration
 if (( DRY_RUN )); then
     printf '  + write migration record to %s\n' "$marker"
 else
+    if (( ALREADY_MIGRATED )) && [[ -r $migration_record ]]; then
+        migrated_from=$(sed -n 's/^MigratedFrom=//p' "$migration_record" | head -n1)
+    else
+        migrated_from=$source_id
+    fi
     if [[ ! -e $legacy_release ]]; then
         printf 'LegacyIdentity=MYLASTARCH\nPreservedFor=SunisUpOS migration history\n' \
             > "$legacy_release"
         chmod 0644 "$legacy_release"
     fi
     {
-        printf 'MigratedFrom=%s\n' "$source_id"
+        printf 'MigratedFrom=%s\n' "${migrated_from:-$source_id}"
         printf 'SourceKind=%s\n' "$source_kind"
         printf 'Mode=%s\n' "$MODE"
         printf 'MigratedAt=%s\n' "$(date --iso-8601=seconds)"
