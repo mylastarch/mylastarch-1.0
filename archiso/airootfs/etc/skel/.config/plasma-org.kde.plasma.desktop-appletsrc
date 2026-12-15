@@ -191,7 +191,9 @@ popupHeight=494
 popupWidth=312
 
 [Containments][162][Applets][196][Configuration][General]
+customButtonImage=/usr/share/icons/hicolor/scalable/apps/sunisupos.svg
 favoritesPortedToKAstats=true
+useCustomButtonImage=true
 
 [Containments][162][Applets][199]
 immutability=1
