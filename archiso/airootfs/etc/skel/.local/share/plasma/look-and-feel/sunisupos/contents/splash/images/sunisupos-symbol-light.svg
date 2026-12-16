@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>SunisUpOS light Rising U symbol</title>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M118 82v204c0 102 55 154 138 154s138-52 138-154V82"
+          stroke="#F7F4EC" stroke-width="48"/>
+    <path d="M177 286a79 79 0 0 1 158 0" fill="#FDB44B" stroke="none"/>
+    <path d="M164 287h184" stroke="#F7F4EC" stroke-width="22"/>
+    <path d="M190 326h132" stroke="#E85D5D" stroke-width="18"/>
+  </g>
+</svg>
